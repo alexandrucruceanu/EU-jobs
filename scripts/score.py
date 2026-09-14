@@ -1,28 +1,23 @@
 """
 Score each occupation's AI exposure using the Gemini API.
 
-Reads Markdown descriptions from pages_eu/, sends each to an LLM with a scoring
+Reads Markdown descriptions from pages/, sends each to an LLM with a scoring
 rubric, and collects structured scores. Results are cached incrementally to
-scores_eu.json so the script can be resumed if interrupted.
+data/json/scores_eu.json so the script can be resumed if interrupted.
 
 Usage:
-    uv run python score.py
-    uv run python score.py --start 0 --end 10   # test on first 10
+    python3 scripts/score.py
+    python3 scripts/score.py --start 0 --end 10   # test on first 10
 """
 
 import argparse
 import json
 import os
 import time
-from dotenv import load_dotenv
+import urllib.request
+import urllib.error
 
-from google import genai
-from google.genai import types
-from pydantic import BaseModel, Field
-
-load_dotenv()
-
-DEFAULT_MODEL = "gemini-3.1-flash-lite-preview"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 OUTPUT_FILE = "data/json/scores_eu.json"
 
 SYSTEM_PROMPT = """\
@@ -77,46 +72,67 @@ paralegal, copywriter.
 - **10: Maximum exposure.** Routine information processing, fully digital, \
 with no physical component. AI can already do most of it today. \
 Examples: data entry clerk, telemarketer.
+
+Respond strictly in valid JSON format with this exact schema:
+{
+  "exposure": <integer between 0 and 10>,
+  "rationale": "<2-3 clear sentences explaining the key score factors>"
+}
 """
 
-class OccupationScore(BaseModel):
-    exposure: int = Field(description="0-10 score for AI Exposure")
-    rationale: str = Field(description="2-3 sentences explaining the key factors")
+def load_env_file():
+    """Load environment variables from .env file if present."""
+    if os.path.exists(".env"):
+        with open(".env", "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    if k.strip() not in os.environ:
+                        os.environ[k.strip()] = v.strip()
 
-def score_occupation(client, text, model):
-    """Send one occupation to the LLM and parse the structured response."""
-    response = client.models.generate_content(
-        model=model,
-        contents=text,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=0.2,
-            response_mime_type="application/json",
-            response_json_schema=OccupationScore.model_json_schema()
-        )
+def score_occupation(api_key, text, model=DEFAULT_MODEL):
+    """Send one occupation to the Gemini REST API and parse JSON response."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    payload = {
+        "system_instruction": {
+            "parts": [{"text": SYSTEM_PROMPT}]
+        },
+        "contents": [
+            {"parts": [{"text": text}]}
+        ],
+        "generationConfig": {
+            "temperature": 0.2,
+            "response_mime_type": "application/json"
+        }
+    }
+    
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
     )
-    return json.loads(response.text)
+    
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+        raw_text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+        return json.loads(raw_text)
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--end", type=int, default=None)
-    parser.add_argument("--delay", type=float, default=2.0)
+    parser.add_argument("--delay", type=float, default=1.0)
     parser.add_argument("--force", action="store_true",
                         help="Re-score even if already cached")
     args = parser.parse_args()
 
-    # Use the provided key
+    load_env_file()
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        try:
-            from dotenv import load_dotenv
-            load_dotenv()
-            api_key = os.environ["GEMINI_API_KEY"]
-        except Exception:
-            raise SystemExit("ERROR: Set GEMINI_API_KEY in .env or as an environment variable.")
-    client = genai.Client(api_key=api_key)
+        raise SystemExit("ERROR: Set GEMINI_API_KEY in .env or as an environment variable.")
 
     with open("data/json/occupations_eu.json", encoding="utf-8") as f:
         occupations = json.load(f)
@@ -134,11 +150,12 @@ def main():
     print(f"Already cached: {len(scores)}")
 
     errors = []
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
 
     for i, occ in enumerate(subset):
         slug = occ["slug"]
 
-        if slug in scores:
+        if slug in scores and not args.force:
             continue
 
         md_path = f"pages/{slug}.md"
@@ -148,18 +165,18 @@ def main():
 
         with open(md_path, encoding="utf-8") as f:
             text = f.read()
-            
+
         safe_title = occ['title'].encode("ascii", "ignore").decode("ascii")
         print(f"  [{i+1}/{len(subset)}] {safe_title}...", end=" ", flush=True)
 
         try:
-            result = score_occupation(client, text, args.model)
+            result = score_occupation(api_key, text, args.model)
             scores[slug] = {
                 "slug": slug,
                 "title": occ["title"],
                 **result,
             }
-            print(f"exposure={result['exposure']}")
+            print(f"exposure={result.get('exposure')}")
         except Exception as e:
             err_msg = str(e).encode("ascii", "ignore").decode("ascii")
             print(f"ERROR: {err_msg[:200]}")
@@ -187,7 +204,8 @@ def main():
         print(f"\nAverage exposure across {len(vals)} occupations: {avg:.1f}")
         print("Distribution:")
         for k in sorted(by_score):
-            print(f"  {k}: {'█' * by_score[k]} ({by_score[k]})")
+            print(f"  {k:2d}: {'█' * by_score[k]} ({by_score[k]})")
 
 if __name__ == "__main__":
     main()
+
