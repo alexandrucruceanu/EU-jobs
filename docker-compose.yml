@@ -3,6 +3,8 @@ services:
     build: .
     container_name: eu_jobs_app
     restart: unless-stopped
+    env_file:
+      - .env
     ports:
       - "3050:80"
     logging:
