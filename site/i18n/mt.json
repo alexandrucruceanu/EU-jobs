@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Rapport WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Il-Professjonijiet Kollha",
+  "filter_wef_any": "Kollha Elenkati mill-WEF 2032 (30)",
+  "filter_wef_growth": "🚀 L-Aktar li Qed Jikbru (%)",
+  "filter_wef_volume": "📈 L-Aktar Impjiegi Miżjuda (Vol.)",
+  "filter_wef_lost": "📉 L-Aktar Impjiegi Mitlufa (Vol.)",
+  "wef_badge_growth": "WEF 2032 · L-Aktar li Qed Jikbru",
+  "wef_badge_volume": "WEF 2032 · Tkabbir Għoli fil-Volum",
+  "wef_badge_lost": "WEF 2032 · Sostituzzjoni Għolja",
+  "wef_read_report": "Aqra r-Rapport Interattiv WEF 2027–2032 →"
 }

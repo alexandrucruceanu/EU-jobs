@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Zpráva WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Všechna povolání",
+  "filter_wef_any": "Všechna uvedená ve WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Nejrychleji rostoucí (%)",
+  "filter_wef_volume": "📈 Nejvíce vytvořených míst (objem)",
+  "filter_wef_lost": "📉 Nejvíce zaniklých míst (objem)",
+  "wef_badge_growth": "WEF 2032 · Nejrychleji rostoucí",
+  "wef_badge_volume": "WEF 2032 · Vysoký objemový růst",
+  "wef_badge_lost": "WEF 2032 · Vysoká míra nahrazení",
+  "wef_read_report": "Přečíst interaktivní zprávu WEF 2027–2032 →"
 }

@@ -158,5 +158,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Tuarascáil WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Gach Slí Bheatha",
+  "filter_wef_any": "Gach Liosta WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Is Mó Fáis (%)",
+  "filter_wef_volume": "📈 Is Mó Post a Cuireadh Leis (Imleabhar)",
+  "filter_wef_lost": "📉 Is Mó Post a Chailltear (Imleabhar)",
+  "wef_badge_growth": "WEF 2032 · Is Mó Fáis",
+  "wef_badge_volume": "WEF 2032 · Fás Mór Imleabhair",
+  "wef_badge_lost": "WEF 2032 · Díláithriú Ard",
+  "wef_read_report": "Léigh Tuarascáil Idirghníomhach WEF 2027–2032 →"
 }

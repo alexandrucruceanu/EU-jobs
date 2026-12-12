@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032 ziņojums",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Visas profesijas",
+  "filter_wef_any": "Visi WEF 2032 sarakstā (30)",
+  "filter_wef_growth": "🚀 Straujāk augošie (%)",
+  "filter_wef_volume": "📈 Visvairāk pievienoto darbvietu (apj.)",
+  "filter_wef_lost": "📉 Visvairāk zaudēto darbvietu (apj.)",
+  "wef_badge_growth": "WEF 2032 · Straujāk augošie",
+  "wef_badge_volume": "WEF 2032 · Liels apjoma pieaugums",
+  "wef_badge_lost": "WEF 2032 · Liela nomaiņa",
+  "wef_read_report": "Lasīt WEF 2027–2032 interaktīvo ziņojumu →"
 }

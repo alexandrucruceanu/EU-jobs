@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032 Jelentés",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Összes Munkakör",
+  "filter_wef_any": "Minden WEF 2032 Listázott (30)",
+  "filter_wef_growth": "🚀 Leggyorsabban Növekvő (%)",
+  "filter_wef_volume": "📈 Legtöbb Új Állás (Mennyiség)",
+  "filter_wef_lost": "📉 Legtöbb Megszűnő Állás (Mennyiség)",
+  "wef_badge_growth": "WEF 2032 · Leggyorsabban növekvő",
+  "wef_badge_volume": "WEF 2032 · Magas volumentú növekedés",
+  "wef_badge_lost": "WEF 2032 · Magas leépülés",
+  "wef_read_report": "Olvasd el a WEF 2027–2032 Interaktív Jelentést →"
 }

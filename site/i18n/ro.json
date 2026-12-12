@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Raport WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Toate ocupațiile",
+  "filter_wef_any": "Toate listate în WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Cele mai rapide creșteri (%)",
+  "filter_wef_volume": "📈 Cele mai multe locuri de muncă adăugate (Vol.)",
+  "filter_wef_lost": "📉 Cele mai multe locuri de muncă pierdute (Vol.)",
+  "wef_badge_growth": "WEF 2032 · Creștere rapidă",
+  "wef_badge_volume": "WEF 2032 · Creștere mare a volumului",
+  "wef_badge_lost": "WEF 2032 · Înlocuire ridicată",
+  "wef_read_report": "Citește raportul interactiv WEF 2027–2032 →"
 }

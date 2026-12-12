@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF-rapport 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Alla yrken",
+  "filter_wef_any": "Alla WEF 2032-listade (30)",
+  "filter_wef_growth": "🚀 Snabbast växande (%)",
+  "filter_wef_volume": "📈 Flest tillkommande jobb (volym)",
+  "filter_wef_lost": "📉 Flest förlorade jobb (volym)",
+  "wef_badge_growth": "WEF 2032 · Snabbast växande",
+  "wef_badge_volume": "WEF 2032 · Hög volymtillväxt",
+  "wef_badge_lost": "WEF 2032 · Hög utfasning",
+  "wef_read_report": "Läs WEF 2027–2032 interaktiva rapport →"
 }

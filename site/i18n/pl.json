@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Raport WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Wszystkie zawody",
+  "filter_wef_any": "Wszystkie z listy WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Najszybciej rosnące (%)",
+  "filter_wef_volume": "📈 Najwięcej nowych miejsc pracy (Wol.)",
+  "filter_wef_lost": "📉 Najwięcej utraconych miejsc pracy (Wol.)",
+  "wef_badge_growth": "WEF 2032 · Najszybciej rosnące",
+  "wef_badge_volume": "WEF 2032 · Wysoki wzrost wolumenu",
+  "wef_badge_lost": "WEF 2032 · Wysoka redukcja etatów",
+  "wef_read_report": "Przeczytaj interaktywny raport WEF 2027–2032 →"
 }

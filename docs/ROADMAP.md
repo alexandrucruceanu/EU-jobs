@@ -117,6 +117,12 @@
 - **Real-Time Comparative KPIs** — Workforce population, weighted average annual pay, aggregate AI exposure index, and wages at AI risk with percentage deltas.
 - **Sector Salary Benchmark Table** — Side-by-side wage ranking across all 19 ESCO sectors with color-coded wage gap badges.
 - **Dual-Country 1200x630 Social Comparison Card Generator** — High-impact share card canvas engine with country flags, wage gap highlights, and social share links.
+
+### Phase 22: WEF Future of Jobs 2027–2032 Interactive Dossier & Treemap Integration ✅
+- **Hybrid Scrollytelling & Bento Dossier (`site/report-2032.html`)** — CSS scroll-driven progress & reveal effects, sticky 4-chapter visual stage (Sankey +89M flow, Live EU-27 Exposure Paradox, 100-worker Reskilling & Skill Erosion Waffle, Top 10 Skills), and 1200×630 infographic PNG export.
+- **Career Pivot Simulator** — Interactive SVG transition pathway graph with live Eurostat national salary uplift calculations.
+- **Native WEF 2032 Treemap/Matrix Filter (`?wef=any|growth|volume|lost`)** — Integrated filtering and ESCO drawer WEF badges in `site/index.html`.
+- **Full 24-Language EU Localization** — Complete translations in `site/i18n/report2032/*.json` across all 24 official EU languages.
 ---
 
 ## Future Ideas

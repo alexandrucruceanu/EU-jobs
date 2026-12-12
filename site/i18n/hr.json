@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF Izvješće 2032.",
+  "filter_wef": "WEF 2032.",
+  "filter_wef_all": "Sva zanimanja",
+  "filter_wef_any": "Sve s WEF 2032 popisa (30)",
+  "filter_wef_growth": "🚀 Najbrže rastuća (%)",
+  "filter_wef_volume": "📈 Najviše novih poslova (vol.)",
+  "filter_wef_lost": "📉 Najviše izgubljenih poslova (vol.)",
+  "wef_badge_growth": "WEF 2032. · Najbrže rastuća",
+  "wef_badge_volume": "WEF 2032. · Veliki porast opsega",
+  "wef_badge_lost": "WEF 2032. · Velika zamjena",
+  "wef_read_report": "Pročitajte interaktivno WEF izvješće za razdoblje 2027.–2032. →"
 }

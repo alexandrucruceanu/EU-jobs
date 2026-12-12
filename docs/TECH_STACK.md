@@ -20,6 +20,7 @@
 | **Career AI Calculator & Quiz** | Personal exposure evaluator & 1200x630 social card canvas engine |
 | **AI Semantic Matcher** | Client-side keyword, synonym, and rationale relevance scorer |
 | **Country Compare Engine** | Dual-country benchmark dashboard, KPI metrics, & sector wage gap analysis |
+| **WEF 2027–2032 Interactive Dossier** | Hybrid scrollytelling (`site/report-2032.html`), CSS scroll-driven animations, SVG Sankey & Career Pivot Simulator, 24-language i18n |
 | **Embeddable Widget (`<iframe />`)** | Standalone responsive visualizer (`site/embed.html`) & code generator |
 | **Slide-in Detail Drawer** | Glassmorphic occupation profile with EU salary benchmark and AI rationale |
 | **Theme Engine** | Light/Dark theme switching via CSS Custom Properties and adaptive Canvas |

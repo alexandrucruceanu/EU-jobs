@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.9.0] — 2026-12-12
+
+### Added
+- **Interactive WEF Future of Jobs Report 2027 (2027–2032) Dossier (`site/report-2032.html`)** — Hybrid scrollytelling + Bento KPI + interactive analytics article crossing the World Economic Forum's 6th Future of Jobs Report (+217M created, −128M displaced, +89M net jobs, 79% AI integration, 64% reskilling / 14% left behind, 53% vs 29% skill erosion paradox) live against all 27 EU member states' Eurostat & ESCO data.
+- **Interactive Career Pivot Simulator (Transition Pathways)** — Glowing SVG node-and-bezier career transition graph mapping 6 high-displacement roles through rising WEF bridge skills (AI Literacy 82%, Automation 80%, etc.) to growing EU roles with live national salary uplift estimates.
+- **All 30 WEF Roles × Real EU Benchmarks Explorer** — Accessible tabbed tables covering Fastest-Growing (%), Most Jobs Added (Volume), and Most Jobs Lost (Volume) with live country employment, median pay, AI exposure, and direct Treemap deep links.
+- **WEF 2032 Native Filter & ESCO Drawer Badges in Main Visualizer (`site/index.html`)** — Added `#wefFilter` (`?wef=any|growth|volume|lost`) across Treemap and Scatter Matrix plus contextual WEF 2032 badges in the occupation detail drawer.
+- **24 Official EU Languages Localization (`site/i18n/report2032/*.json`)** — Full native translation of the entire WEF 2032 interactive dossier and navigation/filter controls across all 24 EU languages via `scripts/translate_report_2032.py`.
+- **1200×630 WEF × EU Country Infographic Exporter** — On-demand Canvas 2D PNG summary card generator tailored to the active country and language.
+
+### Fixed
+- Restored full 440-occupation AI exposure dataset (`data/json/scores_eu.json`) and rebuilt all 28 Eurostat country payloads (`site/data*.json`).
+- Permanently synchronized OpenGraph, Twitter Card, canonical URL, and sitemap metadata to `https://eu-jobs.alexandrucruceanu.com/`.
+
 ## [2.8.0] — 2026-09-01
 
 ### Added

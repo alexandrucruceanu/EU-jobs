@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032-rapport",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Alle erhverv",
+  "filter_wef_any": "Alle WEF 2032-listede (30)",
+  "filter_wef_growth": "🚀 Hurtigst voksende (%)",
+  "filter_wef_volume": "📈 Flest tilføjede jobs (volumen)",
+  "filter_wef_lost": "📉 Flest tabte jobs (volumen)",
+  "wef_badge_growth": "WEF 2032 · Hurtigst voksende",
+  "wef_badge_volume": "WEF 2032 · Høj volumen-vækst",
+  "wef_badge_lost": "WEF 2032 · Høj udskiftning",
+  "wef_read_report": "Læs WEF 2027–2032 interaktiv rapport →"
 }

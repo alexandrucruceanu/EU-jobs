@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Relatório WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Todas as Ocupações",
+  "filter_wef_any": "Todas Listadas pelo WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Crescimento Mais Rápido (%)",
+  "filter_wef_volume": "📈 Mais Empregos Adicionados (Vol.)",
+  "filter_wef_lost": "📉 Mais Empregos Perdidos (Vol.)",
+  "wef_badge_growth": "WEF 2032 · Crescimento Mais Rápido",
+  "wef_badge_volume": "WEF 2032 · Crescimento de Alto Volume",
+  "wef_badge_lost": "WEF 2032 · Alta Deslocação",
+  "wef_read_report": "Ler o Relatório Interativo WEF 2027–2032 →"
 }

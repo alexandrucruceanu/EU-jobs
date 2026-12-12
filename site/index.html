@@ -6,13 +6,21 @@
 <title>European Job Market Visualizer</title>
 <meta name="description" content="Interactive treemap, scatter matrix, country-vs-country comparison, and personal AI job exposure calculator exploring 436 ISCO-08 occupations across 27 EU member states with real Eurostat data.">
 <meta name="keywords" content="EU job market, AI exposure, ISCO-08, ESCO, automation, job visualization, Eurostat, scatter matrix, AI job quiz, EU salary comparison">
-<meta property="og:title" content="European Job Market Visualizer">
-<meta property="og:description" content="Explore AI impact on 436 EU occupations across 24 languages with interactive treemaps, scatter matrices, country benchmarks, and career impact cards.">
-<meta property="og:image" content="https://alexandrucruceanu.github.io/EU-jobs/screenshot.png">
-<meta property="og:url" content="https://alexandrucruceanu.github.io/EU-jobs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="European Job Market Visualizer &amp; AI Exposure Matrix">
+<meta property="og:description" content="Explore AI impact on 436 EU occupations across 24 languages with interactive treemaps, scatter matrices, WEF 2027–2032 interactive report, country benchmarks, and career impact cards.">
+<meta property="og:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
+<meta property="og:image:secure_url" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eu-jobs.alexandrucruceanu.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="European Job Market Visualizer &amp; AI Exposure Matrix">
+<meta name="twitter:description" content="Explore AI impact on 436 EU occupations across 24 languages with interactive treemaps, scatter matrices, WEF 2027–2032 report, and country benchmarks.">
+<meta name="twitter:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="canonical" href="https://alexandrucruceanu.github.io/EU-jobs/">
+<link rel="canonical" href="https://eu-jobs.alexandrucruceanu.com/">
 <link rel="manifest" href="manifest.json">
 <script defer src="https://stats.alexandrucruceanu.com/script.js" data-website-id="239c650d-5487-44a6-a4a2-45cfbc0cd97f"></script>
 <script type="application/ld+json">
@@ -20,8 +28,8 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "European Job Market Visualizer",
-  "description": "Interactive treemap and scatter matrix exploring 436 ISCO-08 occupations across the EU, with AI exposure scoring and Eurostat data.",
-  "url": "https://alexandrucruceanu.github.io/EU-jobs/",
+  "description": "Interactive treemap and scatter matrix exploring 436 ISCO-08 occupations across the EU, with AI exposure scoring, WEF 2027–2032 analysis, and Eurostat data.",
+  "url": "https://eu-jobs.alexandrucruceanu.com/",
   "applicationCategory": "DataVisualization",
   "operatingSystem": "Any",
   "author": {
@@ -185,6 +193,38 @@ body {
   border-color: rgba(59, 130, 246, 0.6);
   color: #93c5fd;
 }
+.btn-report {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  color: #34d399;
+  font-weight: 600;
+}
+.btn-report:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(16, 185, 129, 0.7);
+  color: #6ee7b7;
+}
+html[data-theme="light"] .btn-report {
+  color: #059669;
+}
+.drawer-wef-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.drawer-wef-banner.visible { display: flex; }
+.drawer-wef-banner.growth { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: #60a5fa; }
+.drawer-wef-banner.volume { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
+.drawer-wef-banner.lost { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #f87171; }
+.drawer-wef-banner a { color: inherit; text-decoration: underline; font-weight: 700; }
 
 select.custom-select {
   padding: 6px 10px;
@@ -1132,6 +1172,10 @@ canvas#quizCardCanvas, canvas#compareCardCanvas { width: 100%; height: auto; dis
         <a href="map.html" class="btn-action" title="Map View">
           <span>🗺</span> <span data-i18n="map_view">Map</span>
         </a>
+
+        <a href="report-2032.html" id="navWefReportLink" class="btn-action btn-report" title="WEF Future of Jobs 2027–2032 Interactive Report">
+          <span data-i18n="nav_wef_report">📊 WEF 2032 Report</span>
+        </a>
         
         <button id="themeToggleBtn" class="btn-action" title="Toggle Theme">
           <span id="themeIcon">☀️</span>
@@ -1271,6 +1315,13 @@ AI Exposure measures: how much will AI reshape this occupation? Consider both di
         </select>
       </div>
 
+      <div class="filter-item">
+        <label data-i18n="filter_wef">WEF 2032:</label>
+        <select id="wefFilter" class="custom-select" style="max-width: 210px;">
+          <option value="all" data-i18n="filter_wef_all">All Occupations</option>
+        </select>
+      </div>
+
       <div class="filter-item filter-slider-container">
         <label data-i18n="filter_min_exposure">Min. AI Exposure:</label>
         <input type="range" id="minExposureFilter" min="0" max="10" step="1" value="0">
@@ -1350,6 +1401,10 @@ AI Exposure measures: how much will AI reshape this occupation? Consider both di
     <button class="btn-close-drawer" id="btnCloseDrawer" title="Close">&times;</button>
   </div>
   <div class="drawer-body">
+    <div id="drawerWefBanner" class="drawer-wef-banner">
+      <span id="drawerWefText">WEF 2032</span>
+      <a href="report-2032.html" id="drawerWefLink" data-i18n="wef_read_report">Read WEF 2027–2032 Interactive Report →</a>
+    </div>
     <div class="drawer-score-box">
       <div class="score-box-top">
         <span class="score-label" data-i18n="ai_risk_score">AI Exposure Score</span>
@@ -1730,7 +1785,21 @@ let colorMode = "outlook";
 let searchTerm = "";
 let selectedSector = "all";
 let selectedEducation = "all";
+let selectedWef = "all";
 let minExposure = 0;
+
+const WEF_2032_GROUPS = {
+  growth: new Set(["2529","2141","2512","2153","2521","2523","2120","2221","2514","2511"]),
+  volume: new Set(["6111","7111","2221","6113","5131","8332","2635","3212","8160","5322"]),
+  lost: new Set(["5230","4321","4110","4222","4311","5223","2411","4132","4211","3343"])
+};
+function getWefTag(code) {
+  const c = code != null ? String(code) : "";
+  if (WEF_2032_GROUPS.lost.has(c)) return "lost";
+  if (WEF_2032_GROUPS.growth.has(c)) return "growth";
+  if (WEF_2032_GROUPS.volume.has(c)) return "volume";
+  return null;
+}
 let payMin = 25000, payMax = 250000;
 let currentRegion = "eu";
 
@@ -1878,6 +1947,14 @@ function isItemMatching(item) {
   }
   if (selectedSector !== "all" && item.category !== selectedSector) return false;
   if (selectedEducation !== "all" && item.education !== selectedEducation) return false;
+  if (selectedWef !== "all") {
+    const c = item.code != null ? String(item.code) : "";
+    if (selectedWef === "any") {
+      if (!WEF_2032_GROUPS.growth.has(c) && !WEF_2032_GROUPS.volume.has(c) && !WEF_2032_GROUPS.lost.has(c)) return false;
+    } else if (!WEF_2032_GROUPS[selectedWef] || !WEF_2032_GROUPS[selectedWef].has(c)) {
+      return false;
+    }
+  }
   if (minExposure > 0 && (item.exposure == null || item.exposure < minExposure)) return false;
   return true;
 }
@@ -2043,7 +2120,7 @@ function drawTreemap(isLight) {
     ctx.fillStyle = tileColorCSS(r, alpha);
     ctx.fillRect(rx, ry, rw, rh);
 
-    if (isHovered || (isMatch && (searchTerm || selectedSector !== "all" || minExposure > 0))) {
+    if (isHovered || (isMatch && (searchTerm || selectedSector !== "all" || selectedWef !== "all" || minExposure > 0))) {
       ctx.strokeStyle = isHovered ? (isLight ? "#000" : "#fff") : (isLight ? "rgba(0,0,0,0.4)" : "rgba(255,255,255,0.4)");
       ctx.lineWidth = isHovered ? 2.5 : 1;
       ctx.strokeRect(rx, ry, rw, rh);
@@ -2344,6 +2421,19 @@ function openJobDrawer(job) {
 
   // Links
   document.getElementById("drawerEscoLink").href = job.url || `https://ec.europa.eu/esco/portal/occupation`;
+
+  // WEF 2032 Banner
+  const wefTag = getWefTag(job.code);
+  const wefBanner = document.getElementById("drawerWefBanner");
+  if (wefTag) {
+    wefBanner.className = "drawer-wef-banner visible " + wefTag;
+    const badgeKey = wefTag === "lost" ? "wef_badge_lost" : wefTag === "growth" ? "wef_badge_growth" : "wef_badge_volume";
+    document.getElementById("drawerWefText").textContent = _t(badgeKey);
+    const activeLang = document.getElementById("languageSelect").value || "en";
+    document.getElementById("drawerWefLink").href = `report-2032.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(activeLang)}`;
+  } else {
+    wefBanner.className = "drawer-wef-banner";
+  }
 
   // Open Drawer UI
   document.getElementById("drawer-overlay").classList.add("open");
@@ -2776,7 +2866,24 @@ function populateFilterDropdowns() {
   eduSelect.innerHTML = `<option value="all">${_t("filter_all_edu") || "All Levels"}</option>` +
     EDU_LEVELS.map(e => `<option value="${e}">${e}</option>`).join("");
   eduSelect.value = selectedEducation;
+
+  const wefSelect = document.getElementById("wefFilter");
+  wefSelect.innerHTML = `
+    <option value="all">${_t("filter_wef_all") || "All Occupations"}</option>
+    <option value="any">${_t("filter_wef_any") || "All WEF 2032 Listed (30)"}</option>
+    <option value="growth">${_t("filter_wef_growth") || "🚀 Fastest-Growing (%)"}</option>
+    <option value="volume">${_t("filter_wef_volume") || "📈 Most Jobs Added (Vol.)"}</option>
+    <option value="lost">${_t("filter_wef_lost") || "📉 Most Jobs Lost (Vol.)"}</option>
+  `;
+  wefSelect.value = selectedWef;
 }
+
+document.getElementById("wefFilter").addEventListener("change", (e) => {
+  selectedWef = e.target.value;
+  updateStats();
+  draw();
+  updateUrlParams();
+});
 
 document.getElementById("sectorFilter").addEventListener("change", (e) => {
   selectedSector = e.target.value;
@@ -2802,15 +2909,18 @@ minExpSlider.addEventListener("input", (e) => {
 document.getElementById("btnResetFilters").addEventListener("click", () => {
   selectedSector = "all";
   selectedEducation = "all";
+  selectedWef = "all";
   minExposure = 0;
   searchTerm = "";
   document.getElementById("sectorFilter").value = "all";
   document.getElementById("eduFilter").value = "all";
+  document.getElementById("wefFilter").value = "all";
   minExpSlider.value = 0;
   minExpValBadge.textContent = "All";
   document.getElementById("searchInput").value = "";
   updateStats();
   draw();
+  updateUrlParams();
 });
 
 document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -3741,12 +3851,23 @@ function updateUrlParams() {
   url.searchParams.set("region", currentRegion);
   url.searchParams.set("view", currentView);
   url.searchParams.set("layer", colorMode);
+  if (selectedWef && selectedWef !== "all") {
+    url.searchParams.set("wef", selectedWef);
+  } else {
+    url.searchParams.delete("wef");
+  }
   if (selectedJob) {
     url.searchParams.set("job", selectedJob.code || selectedJob.slug);
   } else {
     url.searchParams.delete("job");
   }
   window.history.replaceState({}, "", url.toString());
+
+  const navWef = document.getElementById("navWefReportLink");
+  if (navWef) {
+    const activeLang = document.getElementById("languageSelect").value || "en";
+    navWef.href = `report-2032.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(activeLang)}`;
+  }
 }
 
 // ── Localization & Data Loading ───────────────────────────────────────
@@ -3764,6 +3885,9 @@ function applyI18nToDOM() {
 }
 
 function loadLanguage(lang) {
+  document.documentElement.lang = lang;
+  const navWef = document.getElementById("navWefReportLink");
+  if (navWef) navWef.href = `report-2032.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(lang)}`;
   fetch("i18n/" + lang + ".json?v=" + new Date().getTime())
     .then(r => r.json())
     .then(dict => {
@@ -3779,6 +3903,7 @@ function loadLanguage(lang) {
 
 document.getElementById("languageSelect").addEventListener("change", (e) => {
   loadLanguage(e.target.value);
+  updateUrlParams();
 });
 
 function getBestLanguage() {
@@ -3836,9 +3961,14 @@ const initialRegion = urlParams.get("region") || "eu";
 const initialView = urlParams.get("view") || "treemap";
 const initialLayer = urlParams.get("layer") || "outlook";
 const initialJob = urlParams.get("job") || null;
+const initialWef = urlParams.get("wef") || "all";
 const initialLang = urlParams.get("lang") || getBestLanguage();
 const initialQuiz = urlParams.get("quiz") === "1";
 const initialCompare = urlParams.get("compare") === "1";
+
+if (["any", "growth", "volume", "lost"].includes(initialWef)) {
+  selectedWef = initialWef;
+}
 
 const savedTheme = localStorage.getItem("eu_jobs_theme") || "dark";
 setTheme(savedTheme);

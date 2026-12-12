@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Έκθεση WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Όλα τα επαγγέλματα",
+  "filter_wef_any": "Όλα όσα αναφέρονται στο WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Ταχύτερη ανάπτυξη (%)",
+  "filter_wef_volume": "📈 Περισσότερες θέσεις εργασίας (Όγκος)",
+  "filter_wef_lost": "📉 Περισσότερες χαμένες θέσεις εργασίας (Όγκος)",
+  "wef_badge_growth": "WEF 2032 · Ταχύτερη Ανάπτυξη",
+  "wef_badge_volume": "WEF 2032 · Υψηλή Αύξηση Όγκου",
+  "wef_badge_lost": "WEF 2032 · Υψηλή Μετατόπιση",
+  "wef_read_report": "Διαβάστε τη Διαδραστική Έκθεση WEF 2027–2032 →"
 }

@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032 aruanne",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Kõik ametid",
+  "filter_wef_any": "Kõik WEF 2032 loendis (30)",
+  "filter_wef_growth": "🚀 Kõige kiiremini kasvavad (%)",
+  "filter_wef_volume": "📈 Enim lisandunud töökohti (maht)",
+  "filter_wef_lost": "📉 Enim kadunud töökohti (maht)",
+  "wef_badge_growth": "WEF 2032 · Kõige kiiremini kasvav",
+  "wef_badge_volume": "WEF 2032 · Suure mahu kasv",
+  "wef_badge_lost": "WEF 2032 · Suur ümberpaigutumine",
+  "wef_read_report": "Loe WEF 2027–2032 interaktiivset aruannet →"
 }

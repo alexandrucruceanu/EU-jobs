@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 Доклад на WEF за 2032 г.",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Всички професии",
+  "filter_wef_any": "Всички изброени от WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Най-бързо растящи (%)",
+  "filter_wef_volume": "📈 Най-много добавени работни места (обем)",
+  "filter_wef_lost": "📉 Най-много загубени работни места (обем)",
+  "wef_badge_growth": "WEF 2032 · Най-бързо растящи",
+  "wef_badge_volume": "WEF 2032 · Висок ръст по обем",
+  "wef_badge_lost": "WEF 2032 · Високо заместване",
+  "wef_read_report": "Прочетете интерактивния доклад на WEF за 2027–2032 г. →"
 }

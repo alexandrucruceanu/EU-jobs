@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032 ataskaita",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Visos profesijos",
+  "filter_wef_any": "Visos WEF 2032 sąrašo (30)",
+  "filter_wef_growth": "🚀 Sparčiausiai augančios (%)",
+  "filter_wef_volume": "📈 Daugiausia sukurtų darbo vietų (apimtis)",
+  "filter_wef_lost": "📉 Daugiausia prarastų darbo vietų (apimtis)",
+  "wef_badge_growth": "WEF 2032 · Sparčiausiai augančios",
+  "wef_badge_volume": "WEF 2032 · Didelė apimties plėtra",
+  "wef_badge_lost": "WEF 2032 · Didelis darbuotojų perkėlimas",
+  "wef_read_report": "Skaityti WEF 2027–2032 interaktyvią ataskaitą →"
 }

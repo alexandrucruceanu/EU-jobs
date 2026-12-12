@@ -594,5 +594,16 @@
   "compare_search_occupation": "Compare Specific Occupation:",
   "compare_download_card": "Download Comparison Card (PNG)",
   "compare_share_x": "Share Comparison on X",
-  "compare_share_linkedin": "Share on LinkedIn"
+  "compare_share_linkedin": "Share on LinkedIn",
+  "nav_wef_report": "📊 WEF 2032-rapport",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Alle beroepen",
+  "filter_wef_any": "Alle WEF 2032-genoteerde (30)",
+  "filter_wef_growth": "🚀 Snelst groeiend (%)",
+  "filter_wef_volume": "📈 Meeste banen toegevoegd (vol.)",
+  "filter_wef_lost": "📉 Meeste banen verloren (vol.)",
+  "wef_badge_growth": "WEF 2032 · Snelst groeiend",
+  "wef_badge_volume": "WEF 2032 · Hoge volumegroei",
+  "wef_badge_lost": "WEF 2032 · Hoge verdringing",
+  "wef_read_report": "Lees het interactieve WEF 2027–2032-rapport →"
 }

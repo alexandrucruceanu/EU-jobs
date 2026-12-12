@@ -622,5 +622,16 @@
   "compare_search_occupation": "Comparar Ocupación Específica:",
   "compare_download_card": "Descargar Tarjeta Comparativa (PNG)",
   "compare_share_x": "Compartir Comparativa en X",
-  "compare_share_linkedin": "Compartir en LinkedIn"
+  "compare_share_linkedin": "Compartir en LinkedIn",
+  "nav_wef_report": "📊 Informe WEF 2032",
+  "filter_wef": "WEF 2032",
+  "filter_wef_all": "Todas las ocupaciones",
+  "filter_wef_any": "Todas las del WEF 2032 (30)",
+  "filter_wef_growth": "🚀 Mayor crecimiento (%)",
+  "filter_wef_volume": "📈 Más empleo neto (Vol.)",
+  "filter_wef_lost": "📉 Mayor pérdida neta",
+  "wef_badge_growth": "WEF 2032 · Mayor crecimiento",
+  "wef_badge_volume": "WEF 2032 · Alto volumen neto",
+  "wef_badge_lost": "WEF 2032 · Alto desplazamiento",
+  "wef_read_report": "Leer Informe Interactivo WEF 2027–2032 →"
 }
