@@ -127,6 +127,10 @@ function renderMap() {
   const byCode = Object.fromEntries(rows.map(r => [r.code, r]));
   const vals = rows.map(r => activeMode === "ppp" ? r.realPpp : r.nominal);
   const minV = Math.min(...vals), maxV = Math.max(...vals);
+  const minEl = document.getElementById("pppMapMin");
+  const maxEl = document.getElementById("pppMapMax");
+  if (minEl) minEl.textContent = "€" + Math.round(minV / 1000) + "K";
+  if (maxEl) maxEl.textContent = "€" + Math.round(maxV / 1000) + "K";
 
   const svg = document.getElementById("pppMapSvg");
   svg.setAttribute("viewBox", `0 0 ${mapPaths.width || 800} ${mapPaths.height || 660}`);

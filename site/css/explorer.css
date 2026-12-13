@@ -208,6 +208,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 14px;
+  min-width: 0;
 }
 .ranking-card h3 {
   font-size: 12px;
@@ -237,6 +238,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: border-color 0.15s ease;
 }
 .rank-chip:hover { border-color: var(--accent); }
@@ -572,13 +576,18 @@ dialog.v3-modal[open] { display: flex; flex-direction: column; }
 /* AI Career Coach v2 Layout (Render 3) */
 .coach-form-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 0.8fr auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
   gap: 10px;
   align-items: end;
 }
-.form-field { display: flex; flex-direction: column; gap: 5px; position: relative; }
+.form-field { display: flex; flex-direction: column; gap: 5px; position: relative; min-width: 0; }
 .form-field label { font-size: 12px; font-weight: 600; color: var(--fg2); }
 .form-field input, .form-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 8px 12px;
   min-block-size: 38px;
   border-radius: var(--radius);
@@ -720,16 +729,16 @@ dialog.v3-modal[open] { display: flex; flex-direction: column; }
 }
 
 @media (max-width: 900px) {
-  .coach-form-grid { grid-template-columns: 1fr 1fr; }
-  .coach-workspace { grid-template-columns: 1fr; }
-  .compare-kpis { grid-template-columns: repeat(2, 1fr); }
-  .embed-grid { grid-template-columns: repeat(2, 1fr); }
+  .coach-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coach-workspace { grid-template-columns: minmax(0, 1fr); }
+  .compare-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .embed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .rankings-row { grid-template-columns: 1fr; }
-  .coach-form-grid { grid-template-columns: 1fr; }
-  .coach-kpi-row, .coach-pivots-grid, .ai-match-grid { grid-template-columns: 1fr; }
-  .compare-pickers { grid-template-columns: 1fr; }
+  .rankings-row { grid-template-columns: minmax(0, 1fr); }
+  .coach-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .coach-kpi-row, .coach-pivots-grid, .ai-match-grid { grid-template-columns: minmax(0, 1fr); }
+  .compare-pickers { grid-template-columns: minmax(0, 1fr); }
   /* Mobile Bottom Sheet Drawer */
   #drawer-panel {
     top: auto;

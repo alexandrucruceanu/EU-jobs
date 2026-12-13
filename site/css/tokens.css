@@ -52,6 +52,11 @@ html[data-theme="light"] {
   --canvas-bg: #f1f5f9;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
@@ -59,6 +64,11 @@ body {
   line-height: 1.5;
   transition: background 0.15s ease, color 0.15s ease;
   min-height: 100vh;
+}
+
+select, input, textarea {
+  max-width: 100%;
+  min-width: 0;
 }
 
 /* Visually Hidden & Skip Links (WCAG) */

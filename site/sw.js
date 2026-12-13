@@ -3,16 +3,16 @@
  * Precaches core App Shell assets, serves local JSON via stale-while-revalidate,
  * and falls back cleanly for offline viewing without intercepting analytics.
  */
-const CACHE_NAME = "eu-jobs-v3.0.0";
+const CACHE_NAME = "eu-jobs-v3.0.1";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./map.html",
   "./report-2032.html",
   "./ppp.html",
-  "./css/tokens.css",
-  "./css/shell.css",
-  "./css/explorer.css",
+  "./css/tokens.css?v=3.0.1",
+  "./css/shell.css?v=3.0.1",
+  "./css/explorer.css?v=3.0.1",
   "./js/wef-data.js",
   "./js/shell.js",
   "./js/colors.js",
@@ -20,8 +20,8 @@ const PRECACHE_ASSETS = [
   "./js/table-view.js",
   "./js/coach.js",
   "./js/modals.js",
-  "./js/explorer.js",
-  "./js/ppp.js",
+  "./js/explorer.js?v=3.0.1",
+  "./js/ppp.js?v=3.0.1",
   "./shared.js",
   "./manifest.json",
   "./logo.webp",
