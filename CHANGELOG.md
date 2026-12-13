@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.1.0] — 2026-12-13
+
+### Added
+- **B4 Isometric Cyber-Glass Observatory Homepage (`site/index.html`, `site/css/home.css`, `site/js/home.js`)** — Simplified, high-impact graphical landing page featuring a 3D-tilted interactive EU-27 vector map over a perspective dot-grid horizon, 7 pulsing capital light beacons (Madrid, Paris, Berlin, Rome, Amsterdam, Warsaw, Stockholm), 3 frosted-glass floating telemetry cards (`79% AI Adoption`, `+89M Net WEF Jobs`, and live dynamic country Real PPP / Workers / AI card), inline career/country search with instant summary card, and 3 micro-visual feature portals.
+- **Dedicated Explorer Route (`site/explore.html`) & Zero-Break Deep-Link Router** — Moved the full interactive Treemap / Scatter Matrix / Sortable Data Table Explorer to `explore.html` while keeping 100% compatibility for legacy `/?job=`, `/?region=`, `/?view=`, `/?quiz=1`, `/?compare=1`, and `/?wef=` URLs via an instant pre-render redirect.
+- **Personal Gross Salary Comparator in EU PPP Simulator (`site/ppp.html`, `site/js/ppp.js`)** — Added an optional annual gross salary input (`?salary=`) calculating the exact nominal salary required in every EU-27 country to preserve your current purchasing power lifestyle.
+- **24-Language Native Localization (`scripts/translate_v31_i18n.py`)** — Translated all 30 new Observatory & personal PPP keys natively across all 24 official EU languages.
+
+### Fixed
+- **Mobile Responsive Overflow Hardening (v3.0.1 → v3.1.0)** — Eliminated horizontal viewport expansion from long ESCO `<select>` option labels across all pages (`minmax(0, 1fr)`, `min-width: 0`, `overflow-x: clip`), hid desktop `⌘K` kbd badges on mobile headers, and replaced static PPP map legend labels with live formatted € min/max values.
+
 ## [3.0.0] — 2026-12-13
 
 ### Added

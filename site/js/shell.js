@@ -52,17 +52,20 @@ export function initShell(opts = {}) {
   mount.innerHTML = `
     <header class="v3-header">
       <div class="v3-header-inner">
-        <a href="index.html${qBase()}" class="v3-brand" id="shellBrandLink">
+        <a href="index.html?lang=${encodeURIComponent(curLang)}" class="v3-brand" id="shellBrandLink">
           <picture>
             <source srcset="logo.webp" type="image/webp">
             <img src="logo.png" alt="EU-jobs" width="34" height="34">
           </picture>
           <span>EU-jobs</span>
-          <span class="v3-version-pill">v3.0</span>
+          <span class="v3-version-pill">v3.1</span>
         </a>
 
         <nav class="v3-nav" aria-label="Primary">
-          <a href="index.html${qBase()}" id="shellNavExplore" ${activePage === "explore" ? 'aria-current="page"' : ""}>
+          <a href="index.html?lang=${encodeURIComponent(curLang)}" id="shellNavHome" ${activePage === "home" ? 'aria-current="page"' : ""}>
+            <span aria-hidden="true">✦</span> <span class="nav-txt" data-shell-i18n="nav_home">Home</span>
+          </a>
+          <a href="explore.html${qBase()}" id="shellNavExplore" ${activePage === "explore" ? 'aria-current="page"' : ""}>
             <span aria-hidden="true">▤</span> <span class="nav-txt" data-shell-i18n="nav_explore">Explore</span>
           </a>
           <a href="map.html?lang=${encodeURIComponent(curLang)}" id="shellNavMap" ${activePage === "map" ? 'aria-current="page"' : ""}>
@@ -116,13 +119,13 @@ export function initShell(opts = {}) {
     <!-- Mobile Persistent Bottom Navigation Bar -->
     <nav class="v3-mobile-nav" aria-label="Mobile Primary">
       <div class="v3-mobile-nav-inner">
-        <a href="index.html${qBase()}" id="mobNavExplore" ${activePage === "explore" ? 'aria-current="page"' : ""}>
+        <a href="index.html?lang=${encodeURIComponent(curLang)}" id="mobNavHome" ${activePage === "home" ? 'aria-current="page"' : ""}>
+          <span class="mob-ico" aria-hidden="true">✦</span>
+          <span data-shell-i18n="nav_home">Home</span>
+        </a>
+        <a href="explore.html${qBase()}" id="mobNavExplore" ${activePage === "explore" ? 'aria-current="page"' : ""}>
           <span class="mob-ico" aria-hidden="true">▤</span>
           <span data-shell-i18n="nav_explore">Explore</span>
-        </a>
-        <a href="map.html?lang=${encodeURIComponent(curLang)}" id="mobNavMap" ${activePage === "map" ? 'aria-current="page"' : ""}>
-          <span class="mob-ico" aria-hidden="true">🗺</span>
-          <span data-shell-i18n="nav_map_short">Map</span>
         </a>
         <a href="report-2032.html${qBase()}" id="mobNavReport" ${activePage === "report" ? 'aria-current="page"' : ""}>
           <span class="mob-ico" aria-hidden="true">📊</span>
@@ -179,13 +182,15 @@ export function initShell(opts = {}) {
   // Update cross-page navigation links with current region & lang
   function syncNavLinks() {
     const q = qBase();
+    const qLang = "?lang=" + encodeURIComponent(curLang);
     const pppBase = curRegion === "eu" ? "es" : curRegion;
     const setHref = (id, href) => { const el = document.getElementById(id); if (el) el.href = href; };
-    setHref("shellBrandLink", "index.html" + q);
-    setHref("shellNavExplore", "index.html" + q);
-    setHref("mobNavExplore", "index.html" + q);
-    setHref("shellNavMap", "map.html?lang=" + encodeURIComponent(curLang));
-    setHref("mobNavMap", "map.html?lang=" + encodeURIComponent(curLang));
+    setHref("shellBrandLink", "index.html" + qLang);
+    setHref("shellNavHome", "index.html" + qLang);
+    setHref("mobNavHome", "index.html" + qLang);
+    setHref("shellNavExplore", "explore.html" + q);
+    setHref("mobNavExplore", "explore.html" + q);
+    setHref("shellNavMap", "map.html" + qLang);
     setHref("shellNavReport", "report-2032.html" + q);
     setHref("mobNavReport", "report-2032.html" + q);
     setHref("shellNavPpp", `ppp.html?base=${encodeURIComponent(pppBase)}&lang=${encodeURIComponent(curLang)}`);
@@ -210,7 +215,7 @@ export function initShell(opts = {}) {
   // Trigger Quiz / Compare / Embed / Export
   const triggerQuiz = () => {
     if (onOpenQuiz) onOpenQuiz();
-    else window.location.href = `index.html${qBase()}&quiz=1`;
+    else window.location.href = `explore.html${qBase()}&quiz=1`;
   };
   document.getElementById("shellNavQuizBtn").addEventListener("click", triggerQuiz);
   document.getElementById("mobNavQuizBtn").addEventListener("click", triggerQuiz);
@@ -221,12 +226,12 @@ export function initShell(opts = {}) {
   document.getElementById("toolCompareBtn").addEventListener("click", () => {
     closeTools();
     if (onOpenCompare) onOpenCompare();
-    else window.location.href = `index.html${qBase()}&compare=1`;
+    else window.location.href = `explore.html${qBase()}&compare=1`;
   });
   document.getElementById("toolEmbedBtn").addEventListener("click", () => {
     closeTools();
     if (onOpenEmbed) onOpenEmbed();
-    else window.location.href = `index.html${qBase()}&embed=1`;
+    else window.location.href = `explore.html${qBase()}&embed=1`;
   });
   const expPng = document.getElementById("toolExportPngBtn");
   if (expPng && onExportPng) expPng.addEventListener("click", () => { closeTools(); onExportPng(); });
@@ -292,7 +297,7 @@ export function initShell(opts = {}) {
         cmdFlatItems.push({
           run: () => {
             if (onSelectJob) onSelectJob(d);
-            else window.location.href = `index.html${qBase()}&job=${encodeURIComponent(d.code || d.slug)}`;
+            else window.location.href = `explore.html${qBase()}&job=${encodeURIComponent(d.code || d.slug)}`;
           }
         });
         const expText = d.exposure != null ? `${d.exposure}/10 AI` : "";
@@ -319,7 +324,7 @@ export function initShell(opts = {}) {
             if (regionSel) regionSel.value = r.code;
             syncNavLinks();
             if (onRegionChange) onRegionChange(r.code);
-            else window.location.href = `index.html?region=${encodeURIComponent(r.code)}&lang=${encodeURIComponent(curLang)}`;
+            else window.location.href = `explore.html?region=${encodeURIComponent(r.code)}&lang=${encodeURIComponent(curLang)}`;
           }
         });
         html += `<button type="button" class="cmd-item" data-cmd-idx="${idx}" role="option">
@@ -333,10 +338,10 @@ export function initShell(opts = {}) {
     const actions = [
       { icon: "📊", label: _t("cmd_act_report", "Read WEF 2027–2032 Interactive Report"), run: () => { window.location.href = `report-2032.html${qBase()}`; } },
       { icon: "💶", label: _t("cmd_act_ppp", "Open EU PPP Relocation Simulator"), run: () => { window.location.href = `ppp.html?base=${encodeURIComponent(curRegion === "eu" ? "es" : curRegion)}&lang=${encodeURIComponent(curLang)}`; } },
-      { icon: "🚀", label: _t("cmd_act_wef_growth", "Filter by WEF 2032 Fastest-Growing"), run: () => { if (onSetWef) onSetWef("growth"); else window.location.href = `index.html${qBase()}&wef=growth`; } },
-      { icon: "📋", label: _t("cmd_act_table", "Switch to Sortable Data Table"), run: () => { if (onSetView) onSetView("table"); else window.location.href = `index.html${qBase()}&view=table`; } },
+      { icon: "🚀", label: _t("cmd_act_wef_growth", "Filter by WEF 2032 Fastest-Growing"), run: () => { if (onSetWef) onSetWef("growth"); else window.location.href = `explore.html${qBase()}&wef=growth`; } },
+      { icon: "📋", label: _t("cmd_act_table", "Switch to Sortable Data Table"), run: () => { if (onSetView) onSetView("table"); else window.location.href = `explore.html${qBase()}&view=table`; } },
       { icon: "⚡", label: _t("cmd_act_quiz", "Open Personal AI Career Coach"), run: triggerQuiz },
-      { icon: "⚖️", label: _t("cmd_act_compare", "Compare Two EU Countries"), run: () => { if (onOpenCompare) onOpenCompare(); else window.location.href = `index.html${qBase()}&compare=1`; } }
+      { icon: "⚖️", label: _t("cmd_act_compare", "Compare Two EU Countries"), run: () => { if (onOpenCompare) onOpenCompare(); else window.location.href = `explore.html${qBase()}&compare=1`; } }
     ];
     if (onExportCsv) {
       actions.push({ icon: "⬇", label: _t("cmd_act_export_csv", "Export Filtered Occupations to CSV"), run: onExportCsv });

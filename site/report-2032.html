@@ -19,12 +19,12 @@
 <meta name="twitter:title" content="WEF Future of Jobs 2027–2032 × EU-jobs Interactive Report">
 <meta name="twitter:description" content="Explore +217M new jobs, -128M displaced roles, 82% AI literacy boom, and real EU-27 Eurostat benchmarks.">
 <meta name="twitter:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=3.1">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="canonical" href="https://eu-jobs.alexandrucruceanu.com/report-2032.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/tokens.css?v=3.0.1">
-<link rel="stylesheet" href="css/shell.css?v=3.0.1">
+<link rel="stylesheet" href="css/tokens.css?v=3.1.0">
+<link rel="stylesheet" href="css/shell.css?v=3.1.0">
 <script defer src="https://stats.alexandrucruceanu.com/script.js" data-website-id="239c650d-5487-44a6-a4a2-45cfbc0cd97f"></script>
 <script type="application/ld+json">
 {
@@ -1156,7 +1156,7 @@
           <h2 id="shiftsTitle">Job Market Shifts 2027–2032: All 30 WEF Roles</h2>
           <p data-r="shifts_sub">Explore every occupation ranked by the WEF report paired with real Eurostat employment, national median pay, and EU-jobs AI exposure.</p>
         </div>
-        <a href="index.html?wef=any" id="btnOpenWefTreemap" class="btn-action active-pill" data-r="btn_open_wef_treemap">Open WEF 2032 Filter in Treemap ↗</a>
+        <a href="explore.html?wef=any" id="btnOpenWefTreemap" class="btn-action active-pill" data-r="btn_open_wef_treemap">Open WEF 2032 Filter in Treemap ↗</a>
       </div>
 
       <div class="tabs-header">
@@ -1199,7 +1199,7 @@
           <p class="pivot-note" id="pivotNoteText"></p>
           <div class="pivot-uplift-box">
             <span class="uplift-pill" id="pivotUpliftBadge">+€24,000 / yr</span>
-            <a href="index.html?quiz=1" id="pivotQuizLink" class="btn-action btn-quiz" data-r="pivot_cta_quiz">⚡ Run Personal AI Career Calculator</a>
+            <a href="explore.html?quiz=1" id="pivotQuizLink" class="btn-action btn-quiz" data-r="pivot_cta_quiz">⚡ Run Personal AI Career Calculator</a>
           </div>
         </div>
       </div>
@@ -1617,7 +1617,7 @@ function renderRolesTable(cat) {
     const expCls = exp == null ? "" : exp >= 7 ? "exp-high" : exp >= 4 ? "exp-mid" : "exp-low";
     const sigText = item.signal || _r(item.signalKey);
     const sigCls = cat === "lost" ? "red" : cat === "growth" ? "blue" : "green";
-    const treemapHref = `index.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(item.code)}`;
+    const treemapHref = `explore.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(item.code)}`;
 
     return `<tr>
       <td class="num-cell" style="color:var(--fg2);">#${item.rank}</td>
@@ -1660,7 +1660,7 @@ function renderAllRoleTables() {
 
 function updateTreemapDeepLink() {
   const btn = document.getElementById("btnOpenWefTreemap");
-  btn.href = `index.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&wef=${encodeURIComponent(activeShiftTab)}`;
+  btn.href = `explore.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&wef=${encodeURIComponent(activeShiftTab)}`;
 }
 
 // Accessible Tab switching + Keyboard arrows
@@ -1767,7 +1767,7 @@ function renderPivotSvg() {
   const targetNodes = targetStats.map((t, i) => {
     const y = targetYs[i] - 28;
     const lbl = truncText(t.label, 27);
-    const href = `index.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(t.code)}`;
+    const href = `explore.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(t.code)}`;
     return `
       <a href="${href}">
         <rect x="715" y="${y}" width="250" height="56" rx="8" fill="${boxFill}" stroke="#10b981" stroke-width="1.5"></rect>
@@ -1859,7 +1859,7 @@ function renderRoleChecker() {
 
     if (escoHits.length > 0) {
       container.innerHTML = escoHits.map(d => {
-        const href = `index.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(d.code || d.slug)}`;
+        const href = `explore.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(d.code || d.slug)}`;
         return `<div class="checker-hit">
           <div class="checker-hit-top">
             <strong>${escHtml(_t_job(d.title))}</strong>
@@ -1878,14 +1878,14 @@ function renderRoleChecker() {
 
     container.innerHTML = `
       <p style="font-size:13px; color:var(--fg2); margin-bottom:10px;">${escHtml(_r("checker_no_match"))}</p>
-      <a href="index.html?quiz=1&region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}" class="btn-action btn-quiz">${escHtml(_r("checker_open_quiz"))}</a>`;
+      <a href="explore.html?quiz=1&region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}" class="btn-action btn-quiz">${escHtml(_r("checker_open_quiz"))}</a>`;
     return;
   }
 
   container.innerHTML = hits.slice(0, 5).map(({ cat, item, wefTitle, d }) => {
     const badgeCls = cat === "lost" ? "red" : cat === "growth" ? "blue" : "green";
     const badgeText = cat === "lost" ? _t("wef_badge_lost") : cat === "growth" ? _t("wef_badge_growth") : _t("wef_badge_volume");
-    const href = `index.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(item.code)}`;
+    const href = `explore.html?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}&job=${encodeURIComponent(item.code)}`;
     return `<div class="checker-hit">
       <div class="checker-hit-top">
         <strong>${escHtml(wefTitle)}</strong>
@@ -2061,7 +2061,7 @@ function syncLinksAndUrl() {
   window.history.replaceState({}, "", url.toString());
 
   const q = `?region=${encodeURIComponent(currentRegion)}&lang=${encodeURIComponent(currentLang)}`;
-  document.getElementById("pivotQuizLink").href = "index.html" + q + "&quiz=1";
+  document.getElementById("pivotQuizLink").href = "explore.html" + q + "&quiz=1";
   updateTreemapDeepLink();
 }
 

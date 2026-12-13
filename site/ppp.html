@@ -11,12 +11,12 @@
 <meta property="og:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
 <meta property="og:url" content="https://eu-jobs.alexandrucruceanu.com/ppp.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=3.1">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="canonical" href="https://eu-jobs.alexandrucruceanu.com/ppp.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/tokens.css?v=3.0.1">
-<link rel="stylesheet" href="css/shell.css?v=3.0.1">
+<link rel="stylesheet" href="css/tokens.css?v=3.1.0">
+<link rel="stylesheet" href="css/shell.css?v=3.1.0">
 <script defer src="https://stats.alexandrucruceanu.com/script.js" data-website-id="239c650d-5487-44a6-a4a2-45cfbc0cd97f"></script>
 <style>
 .ppp-hero {
@@ -37,13 +37,14 @@
   padding: 16px;
   margin-bottom: 18px;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) auto;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 0.85fr) auto;
+  gap: 12px;
   align-items: end;
 }
 .ctrl-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ctrl-field label { font-size: 12px; font-weight: 600; color: var(--fg2); }
-.ctrl-field select {
+.ctrl-field select,
+.ctrl-field input {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -56,6 +57,13 @@
   background: var(--bg3);
   color: var(--fg);
   font-size: 13.5px;
+}
+.ppp-equiv-note {
+  font-size: 11px;
+  color: var(--amber);
+  font-weight: 600;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
 .mode-toggle {
   display: inline-flex;
@@ -224,6 +232,10 @@
         <label for="pppBaseSelect" data-i18n="ppp_select_base">Your Base Country</label>
         <select id="pppBaseSelect"></select>
       </div>
+      <div class="ctrl-field">
+        <label for="pppCustomSalary" data-i18n="ppp_custom_label">Your Current Gross Salary (€/yr, optional)</label>
+        <input type="number" id="pppCustomSalary" min="5000" max="500000" step="1000" inputmode="numeric" placeholder="e.g. 38000 (blank = Eurostat median)">
+      </div>
       <div class="mode-toggle" role="group" aria-label="Salary comparison mode">
         <button type="button" id="btnModeNominal" data-i18n="ppp_mode_nominal">Nominal €</button>
         <button type="button" id="btnModePpp" class="active" data-i18n="ppp_mode_ppp">Cost-of-Living Adjusted (PPP)</button>
@@ -294,7 +306,7 @@
 
 <div id="pppTooltip" aria-hidden="true"></div>
 
-<script type="module" src="js/ppp.js?v=3.0.1"></script>
-<script src="shared.js"></script>
+<script type="module" src="js/ppp.js?v=3.1.0"></script>
+<script src="shared.js?v=3.1.0"></script>
 </body>
 </html>

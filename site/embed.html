@@ -517,7 +517,7 @@ canvas.addEventListener("mouseleave", () => {
 canvas.addEventListener("click", (e) => {
   const hit = hitTest(e.clientX, e.clientY);
   if (hit) {
-    window.open(`https://eu-jobs.alexandrucruceanu.com/?job=${hit.code || hit.slug}&region=${currentRegion}`, "_blank");
+    window.open(`https://eu-jobs.alexandrucruceanu.com/explore.html?job=${hit.code || hit.slug}&region=${currentRegion}`, "_blank");
   }
 });
 
@@ -532,7 +532,7 @@ function loadData(region) {
       payMax = pays.length ? Math.max(...pays) : 250000;
       layout();
       draw();
-      document.getElementById("embedFullLink").href = `https://eu-jobs.alexandrucruceanu.com/?region=${currentRegion}&view=${currentView}&layer=${colorMode}`;
+      document.getElementById("embedFullLink").href = `https://eu-jobs.alexandrucruceanu.com/explore.html?region=${currentRegion}&view=${currentView}&layer=${colorMode}`;
     });
 }
 

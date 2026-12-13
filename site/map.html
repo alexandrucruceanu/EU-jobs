@@ -11,12 +11,12 @@
 <meta property="og:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
 <meta property="og:url" content="https://eu-jobs.alexandrucruceanu.com/map.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=3.1">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="canonical" href="https://eu-jobs.alexandrucruceanu.com/map.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/tokens.css?v=3.0.1">
-<link rel="stylesheet" href="css/shell.css?v=3.0.1">
+<link rel="stylesheet" href="css/tokens.css?v=3.1.0">
+<link rel="stylesheet" href="css/shell.css?v=3.1.0">
 <script defer src="https://stats.alexandrucruceanu.com/script.js" data-website-id="239c650d-5487-44a6-a4a2-45cfbc0cd97f"></script>
 <script type="application/ld+json">
 {
@@ -401,7 +401,7 @@ function updateCountryList() {
     const val = cfg.format(summaryData[code][currentMetric]);
     const label = countryName(code);
     const flag = REGION_FLAG[code] || "";
-    return `<a class="country-item" data-code="${code}" href="index.html?region=${code}&lang=${encodeURIComponent(currentLang)}">
+    return `<a class="country-item" data-code="${code}" href="explore.html?region=${code}&lang=${encodeURIComponent(currentLang)}">
       <span class="country-swatch" style="background:${color}" aria-hidden="true"></span>
       <span class="country-name">${flag} ${escHtml(label)}</span>
       <span class="country-value">${val}</span>
@@ -459,7 +459,7 @@ function renderMap() {
     path.addEventListener("mousemove", onCountryMove);
     path.addEventListener("mouseleave", onCountryLeave);
     path.addEventListener("click", () => {
-      window.location.href = `index.html?region=${code}&lang=${encodeURIComponent(currentLang)}`;
+      window.location.href = `explore.html?region=${code}&lang=${encodeURIComponent(currentLang)}`;
     });
     svg.appendChild(path);
   }
@@ -476,7 +476,7 @@ function renderMap() {
     circle.addEventListener("mousemove", onCountryMove);
     circle.addEventListener("mouseleave", onCountryLeave);
     circle.addEventListener("click", () => {
-      window.location.href = `index.html?region=mt&lang=${encodeURIComponent(currentLang)}`;
+      window.location.href = `explore.html?region=mt&lang=${encodeURIComponent(currentLang)}`;
     });
     svg.appendChild(circle);
   }

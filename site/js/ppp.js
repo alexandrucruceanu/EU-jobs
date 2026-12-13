@@ -20,6 +20,7 @@ let baseCountry = (params.get("base") || "es").toLowerCase();
 if (baseCountry === "eu") baseCountry = "es";
 let selectedJobCode = params.get("job") || "2512"; // Default: Software developers
 let activeMode = params.get("mode") === "nominal" ? "nominal" : "ppp";
+let customSalary = parseInt(params.get("salary") || "", 10) || 0;
 
 const _t = (k, fb) => (window.__i18n && window.__i18n[k]) || fb || k;
 
@@ -62,10 +63,11 @@ function computeRows() {
   const pliMap = pppData.pli || {};
 
   const rows = countries.map((code, idx) => {
-    const nominal = job.p[idx] || 0;
+    const medianNominal = job.p[idx] || 0;
+    const nominal = (code === baseCountry && customSalary > 0) ? customSalary : medianNominal;
     const pli = pliMap[code] || 100;
     const realPpp = Math.round(nominal * (100 / pli));
-    return { code, nominal, pli, realPpp };
+    return { code, nominal, medianNominal, pli, realPpp, neededPay: 0 };
   });
 
   const baseRow = rows.find(r => r.code === baseCountry) || rows[0];
@@ -74,6 +76,9 @@ function computeRows() {
   rows.forEach(r => {
     const val = activeMode === "ppp" ? r.realPpp : r.nominal;
     r.deltaPct = baseVal ? Math.round(((val - baseVal) / baseVal) * 100) : 0;
+    if (customSalary > 0 && baseRow.pli) {
+      r.neededPay = Math.round(customSalary * (r.pli / baseRow.pli));
+    }
   });
 
   rows.sort((a, b) => activeMode === "ppp" ? (b.realPpp - a.realPpp) : (b.nominal - a.nominal));
@@ -220,10 +225,15 @@ function renderBars(rows) {
       : `${r.deltaPct >= 0 ? "+" : ""}${r.deltaPct}% ${_t("ppp_vs_base", "vs Base")}`;
     const badgeCls = isBase ? "base" : (r.deltaPct >= 0 ? "pos" : "neg");
 
+    const equivLine = (customSalary > 0 && !isBase && r.neededPay > 0)
+      ? `<div class="ppp-equiv-note">${escHtml(_t("ppp_needed_tag", "Equivalent to keep your lifestyle"))}: ${fmtPay(r.neededPay)}</div>`
+      : "";
+
     return `<div class="ppp-row ${isBase ? "is-base" : ""}" data-code="${r.code}">
       <div class="ppp-row-meta">
         <div class="ppp-country-name">${REGION_FLAG[r.code]} <span>${escHtml(countryLabel(r.code))}</span> <span class="pli-chip">PLI ${r.pli}</span></div>
         <div class="ppp-row-nums">Nominal ${fmtPay(r.nominal)} · <strong style="color:var(--green);">PPP ${fmtPay(r.realPpp)}</strong></div>
+        ${equivLine}
       </div>
       <div class="ppp-dual-bars">
         <div class="ppp-bar-line"><div class="ppp-bar nom" style="width:${nomPct}%"></div></div>
@@ -324,6 +334,8 @@ function syncUrl() {
   url.searchParams.set("base", baseCountry);
   url.searchParams.set("mode", activeMode);
   url.searchParams.set("lang", currentLang);
+  if (customSalary > 0) url.searchParams.set("salary", String(customSalary));
+  else url.searchParams.delete("salary");
   window.history.replaceState({}, "", url.toString());
 }
 
@@ -334,6 +346,10 @@ function applyTranslations() {
     const k = el.getAttribute("data-i18n");
     if (window.__i18n[k]) el.textContent = window.__i18n[k];
   });
+  const salInp = document.getElementById("pppCustomSalary");
+  if (salInp && window.__i18n.ppp_custom_placeholder) {
+    salInp.placeholder = window.__i18n.ppp_custom_placeholder;
+  }
   if (shell) shell.applyTranslations(window.__i18n);
   if (window.updateFunnyFooter) window.updateFunnyFooter();
   if (payMatrix) { populateControls(); renderAll(); }
@@ -341,11 +357,19 @@ function applyTranslations() {
 
 async function loadLanguage(lang) {
   currentLang = lang;
-  window.__i18n = await fetch(`i18n/${lang}.json`).then(r => r.json());
+  window.__i18n = await fetch(`i18n/${lang}.json?v=3.1.0`).then(r => r.json());
   applyTranslations();
 }
 
 // Event listeners
+const salInputEl = document.getElementById("pppCustomSalary");
+if (customSalary > 0) salInputEl.value = String(customSalary);
+salInputEl.addEventListener("input", (e) => {
+  const v = parseInt(e.target.value, 10);
+  customSalary = (Number.isFinite(v) && v >= 5000 && v <= 500000) ? v : 0;
+  renderAll();
+  syncUrl();
+});
 document.getElementById("pppJobSelect").addEventListener("change", (e) => {
   selectedJobCode = e.target.value;
   renderAll();

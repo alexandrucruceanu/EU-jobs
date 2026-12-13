@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU-27 Job Market Explorer — Treemap, Matrix &amp; Data Table | EU-jobs v3.1</title>
+<meta name="description" content="Interactive treemap, 2D scatter matrix, sortable data table, EU PPP salary simulator, WEF 2027–2032 interactive report, and personal AI career coach across 436 ISCO-08 occupations and 27 EU countries.">
+<meta name="keywords" content="EU job market, AI exposure, ISCO-08, ESCO, Eurostat, PPP salaries Europe, WEF Future of Jobs 2027, scatter matrix, AI career coach">
+<meta property="og:type" content="website">
+<meta property="og:title" content="European Job Market Visualizer &amp; AI Exposure Matrix | EU-jobs">
+<meta property="og:description" content="Explore 436 European occupations across 27 EU member states and 24 languages with interactive treemaps, scatter matrices, sortable CSV tables, WEF 2032 analysis, and PPP salary benchmarks.">
+<meta property="og:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
+<meta property="og:image:secure_url" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eu-jobs.alexandrucruceanu.com/explore.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="European Job Market Visualizer &amp; AI Exposure Matrix">
+<meta name="twitter:description" content="436 EU occupations × 27 Eurostat countries × 24 official languages × WEF 2027–2032 AI Exposure.">
+<meta name="twitter:image" content="https://eu-jobs.alexandrucruceanu.com/screenshot.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://eu-jobs.alexandrucruceanu.com/explore.html">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/tokens.css?v=3.1.0">
+<link rel="stylesheet" href="css/shell.css?v=3.1.0">
+<link rel="stylesheet" href="css/explorer.css?v=3.1.0">
+<script defer src="https://stats.alexandrucruceanu.com/script.js" data-website-id="239c650d-5487-44a6-a4a2-45cfbc0cd97f"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "European Job Market Visualizer (EU-jobs)",
+  "description": "Interactive treemap, scatter matrix, sortable data table, EU PPP salary simulator, and WEF 2027–2032 report exploring 436 ISCO-08 occupations across 27 EU member states.",
+  "url": "https://eu-jobs.alexandrucruceanu.com/explore.html",
+  "applicationCategory": "DataVisualization",
+  "operatingSystem": "Any",
+  "author": {
+    "@type": "Person",
+    "name": "Alexandru Cruceanu"
+  }
+}
+</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+<div id="wrapper">
+  <!-- Unified v3.0 App Shell (Header + Tools Popover + ⌘K Command Palette + Mobile Bottom Nav) -->
+  <div id="v3-shell-mount"></div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="intro-strip">
+      <h1 data-i18n="title">European Job Market Visualizer</h1>
+      <p data-i18n="intro1_html">This is a research tool that visualizes <b>436 ISCO-08 occupations</b> from the <a href="https://ec.europa.eu/esco/portal/home">ESCO framework</a> across all 27 EU member states.</p>
+      <details>
+        <summary data-i18n="prompt_summary">View methodology, AI scoring prompt &amp; credits</summary>
+        <div class="prompt-box">
+          <p data-i18n="intro2_html" style="margin-bottom:8px;"></p>
+          <p data-i18n="caveat_html" style="margin-bottom:8px;"></p>
+          <p data-i18n="methodology_html" style="margin-bottom:8px;"></p>
+          <p><b>Acknowledgements &amp; Credits:</b> Inspired by <a href="https://github.com/karpathy/jobs" target="_blank" rel="noopener"><b>Andrej Karpathy's karpathy/jobs</b></a> (<a href="https://karpathy.ai/jobs/" target="_blank" rel="noopener">karpathy.ai/jobs</a>), expanded for Europe with 27 Eurostat datasets, 24 official EU languages, PPP salary parity, WEF 2027–2032 analysis, and 100% Zero-Cookie sovereign analytics.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Main Explorer Toolbar -->
+    <section class="toolbar-card" aria-label="Visualization controls">
+      <div class="toolbar-top-row">
+        <div class="toolbar-left">
+          <div class="segmented-toggle" role="group" aria-label="View mode">
+            <button type="button" id="btnViewTreemap" class="active"><span aria-hidden="true">▤</span> <span data-i18n="view_treemap">Treemap</span></button>
+            <button type="button" id="btnViewMatrix"><span aria-hidden="true">☩</span> <span data-i18n="view_matrix">Scatter Matrix</span></button>
+            <button type="button" id="btnViewTable"><span aria-hidden="true">☰</span> <span data-i18n="view_table">Data Table</span></button>
+          </div>
+
+          <div class="color-toggle" id="colorToggle" role="group" aria-label="Metric layer">
+            <button type="button" data-mode="outlook" class="active" data-i18n="btn_outlook">Growth Outlook</button>
+            <button type="button" data-mode="pay" data-i18n="btn_pay">Median Pay</button>
+            <button type="button" data-mode="education" data-i18n="btn_education">Education</button>
+            <button type="button" data-mode="exposure" data-i18n="btn_exposure">Digital AI Exposure</button>
+          </div>
+
+          <div class="gradient-legend">
+            <span id="legendLow">Declining</span>
+            <canvas id="gradientLegend" width="180" height="10" aria-hidden="true"></canvas>
+            <span id="legendHigh">Growing</span>
+          </div>
+        </div>
+
+        <div class="search-container">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label for="searchInput" class="visually-hidden">Search occupations</label>
+          <input type="search" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Search by title or code...">
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label for="sectorFilter" data-i18n="filter_sector">Sector</label>
+          <select id="sectorFilter"><option value="all">All Sectors</option></select>
+        </div>
+        <div class="filter-item">
+          <label for="eduFilter" data-i18n="filter_edu">Education</label>
+          <select id="eduFilter"><option value="all">All Levels</option></select>
+        </div>
+        <div class="filter-item">
+          <label for="wefFilter" data-i18n="filter_wef">WEF 2032</label>
+          <select id="wefFilter"><option value="all">All Occupations</option></select>
+        </div>
+        <div class="filter-item">
+          <label for="minExposureFilter" data-i18n="filter_min_exposure">Min. AI Exposure</label>
+          <input type="range" id="minExposureFilter" min="0" max="10" step="1" value="0">
+          <span class="filter-val-badge" id="minExposureVal">All</span>
+        </div>
+        <button type="button" id="btnResetFilters" class="btn-reset-filters" data-i18n="filter_reset">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Live Rankings -->
+    <section class="rankings-row" aria-label="Live Occupational Rankings">
+      <div class="ranking-card">
+        <h3><span aria-hidden="true">⚡</span> <span data-i18n="top_exposed">Top AI-Exposed</span></h3>
+        <div class="ranking-list" id="topExposedList"></div>
+      </div>
+      <div class="ranking-card">
+        <h3><span aria-hidden="true">🛡️</span> <span data-i18n="top_resilient">Most AI-Resilient</span></h3>
+        <div class="ranking-list" id="topResilientList"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic KPI Strip -->
+    <section class="stats-row" aria-label="Summary statistics">
+      <div class="stat-section">
+        <h3 data-i18n="total_jobs">Total jobs</h3>
+        <div class="stat-big" id="statTotalJobs">—</div>
+      </div>
+      <div class="stat-section" id="block2"></div>
+      <div class="stat-section" id="block3"></div>
+      <div class="stat-section" id="block4"></div>
+      <div class="stat-section" id="block5"></div>
+    </section>
+
+    <!-- Primary Interactive Canvas (Treemap / Scatter Matrix) -->
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- 3rd View: Sortable Accessible Data Table + CSV/JSON Exporter -->
+    <div id="table-container"></div>
+  </main>
+
+  <footer class="footer">
+    <div id="footer-quote"></div>
+    <div class="footer-bottom">
+      Data: <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">Eurostat</a> &middot;
+      Taxonomy: <a href="https://esco.ec.europa.eu" target="_blank" rel="noopener">ESCO</a> &middot;
+      Based on <a href="https://github.com/karpathy/jobs" target="_blank" rel="noopener">karpathy/jobs</a> by Andrej Karpathy &middot;
+      <a href="https://github.com/alexandrucruceanu/EU-jobs" target="_blank" rel="noopener">EU-jobs GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Hover Tooltip -->
+<div id="tooltip" aria-hidden="true">
+  <div class="tt-title"></div>
+  <div class="tt-stats"></div>
+  <div class="tt-rationale"></div>
+</div>
+
+<!-- ESCO Detail Drawer (Right Slide-in / Mobile Bottom Sheet) -->
+<div id="drawer-overlay"></div>
+<aside id="drawer-panel" aria-label="Occupation Profile">
+  <div class="drawer-header">
+    <div>
+      <h2 id="drawerTitle">Occupation</h2>
+      <div class="drawer-badges">
+        <span class="tag-badge" id="drawerIsco">ISCO 0000</span>
+        <span class="tag-badge" id="drawerCategory">Sector</span>
+      </div>
+    </div>
+    <button type="button" class="btn-close-x" id="btnCloseDrawer" aria-label="Close drawer">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <div id="drawerWefBanner" class="drawer-wef-banner">
+      <span id="drawerWefText">WEF 2032</span>
+      <a href="report-2032.html" id="drawerWefLink" data-i18n="wef_read_report">Read WEF 2027–2032 Report →</a>
+    </div>
+
+    <div class="drawer-score-box">
+      <div class="score-box-top">
+        <span style="font-size:12.5px;font-weight:700;color:var(--fg2);" data-i18n="ai_risk_score">AI Exposure Score</span>
+        <span class="score-val" id="drawerScoreVal">—</span>
+      </div>
+      <div class="score-meter"><div class="score-meter-fill" id="drawerScoreMeter"></div></div>
+      <p class="score-rationale-text" id="drawerRationale"></p>
+    </div>
+
+    <div class="drawer-stats-grid">
+      <div class="drawer-stat-card">
+        <div class="ds-label" data-i18n="country_pay">Median Pay</div>
+        <div class="ds-val" id="drawerPayVal">—</div>
+      </div>
+      <div class="drawer-stat-card">
+        <div class="ds-label" data-i18n="tt_jobs">Employment</div>
+        <div class="ds-val" id="drawerJobsVal">—</div>
+        <div class="ds-sub" id="drawerJobsShare"></div>
+      </div>
+      <div class="drawer-stat-card">
+        <div class="ds-label" data-i18n="tt_outlook">Growth Outlook</div>
+        <div class="ds-val" id="drawerOutlookVal">—</div>
+      </div>
+      <div class="drawer-stat-card">
+        <div class="ds-label" data-i18n="tt_education">Education</div>
+        <div class="ds-val" id="drawerEduVal" style="font-size:13.5px;">—</div>
+      </div>
+    </div>
+
+    <div class="drawer-benchmark-card">
+      <div class="benchmark-header">
+        <strong data-i18n="eu_benchmark_pay">Salary vs. EU Average</strong>
+        <span id="drawerBenchmarkDiff" style="font-weight:700;"></span>
+      </div>
+      <div class="benchmark-row">
+        <span id="drawerRegionLabel">EU</span>
+        <div class="benchmark-track"><div class="benchmark-fill" id="drawerRegionBar"></div></div>
+        <span id="drawerRegionPayText" class="num-cell">—</span>
+      </div>
+      <div class="benchmark-row">
+        <span>EU</span>
+        <div class="benchmark-track"><div class="benchmark-fill" id="drawerEuBar" style="background:var(--purple);"></div></div>
+        <span id="drawerEuPayText" class="num-cell">—</span>
+      </div>
+    </div>
+
+    <div class="drawer-actions-grid">
+      <button type="button" id="drawerCoachBtn" class="btn-action primary">⚡ <span data-i18n="nav_check_short">AI Career Coach</span></button>
+      <a href="ppp.html" id="drawerPppLink" class="btn-action">💶 <span data-i18n="nav_ppp">PPP Salaries</span></a>
+      <button type="button" id="drawerShareBtn" class="btn-action">🔗 <span data-i18n="share_link">Copy Link</span></button>
+      <a href="#" target="_blank" rel="noopener" id="drawerEscoLink" class="btn-action">↗ <span data-i18n="view_esco_portal">ESCO Portal</span></a>
+    </div>
+  </div>
+</aside>
+
+<!-- Native <dialog>: Personal AI Career Coach v2 + 9:16 Story Exporter -->
+<dialog id="coachDialog" class="v3-modal" closedby="any" aria-labelledby="coachModalTitle">
+  <div class="modal-head">
+    <div>
+      <h1 id="coachModalTitle" data-i18n="coach_title">Personal AI Career Roadmap · 2027–2032</h1>
+      <div id="coachActiveSubtitle" style="font-size:12.5px;color:var(--fg2);"></div>
+    </div>
+    <button type="button" class="btn-close-x" id="btnCloseCoach" aria-label="Close">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="coach-form-grid">
+      <div class="form-field">
+        <label for="coachJobInput" data-i18n="quiz_step1_label">1. Enter your job title:</label>
+        <input type="text" id="coachJobInput" data-i18n-placeholder="quiz_search_placeholder" placeholder="Type any role (e.g. Prompt Engineer, Accountant, Nurse)..." autocomplete="off">
+        <div id="coachAutocomplete" class="autocomplete-list"></div>
+      </div>
+      <div class="form-field">
+        <label for="coachCountrySelect" data-i18n="quiz_step2_label">2. Select country:</label>
+        <select id="coachCountrySelect"></select>
+      </div>
+      <div class="form-field">
+        <label for="coachSalaryInput" data-i18n="quiz_step3_label">3. Annual salary (€):</label>
+        <input type="number" id="coachSalaryInput" placeholder="e.g. 42000">
+      </div>
+      <button type="button" id="btnCoachAnalyze" class="btn-action primary" style="min-block-size:38px;" data-i18n="quiz_calculate_btn">Analyze</button>
+    </div>
+
+    <div id="coachAiMatchBox" style="display:none;">
+      <p style="font-size:13px;color:var(--fg2);margin-bottom:10px;" data-i18n="ai_matching_sub">We analyzed your title. Select the closest official European occupation:</p>
+      <div id="coachAiMatchGrid" class="ai-match-grid"></div>
+    </div>
+
+    <div id="coachWorkspace" class="coach-workspace" style="display:none;">
+      <div class="coach-panel">
+        <div class="coach-kpi-row">
+          <div class="coach-kpi-box">
+            <div class="ds-label" data-i18n="ai_risk_score">AI Score</div>
+            <div id="coachExpVal" style="font-size:26px;font-weight:800;">—</div>
+          </div>
+          <div class="coach-kpi-box">
+            <div class="ds-label">WEF 2032</div>
+            <div id="coachWefBadge" style="font-size:13px;font-weight:750;margin-top:6px;">—</div>
+          </div>
+          <div class="coach-kpi-box">
+            <div class="ds-label" data-i18n="country_pay">National Pay</div>
+            <div id="coachPayVal" style="font-size:20px;font-weight:800;margin-top:3px;">—</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:14px;font-weight:700;margin-bottom:8px;" data-i18n="coach_plan_title">3-Step 2027–2032 Reskilling Plan</h2>
+          <div id="coachStepsList" class="coach-step-list"></div>
+        </div>
+
+        <div>
+          <h2 style="font-size:14px;font-weight:700;margin-bottom:8px;" data-i18n="coach_pivots_title">Recommended High-Growth EU Pivots</h2>
+          <div id="coachPivotsGrid" class="coach-pivots-grid"></div>
+        </div>
+      </div>
+
+      <div class="coach-panel">
+        <div class="segmented-toggle" style="align-self:stretch;">
+          <button type="button" id="btnCardLandscape" class="active" style="flex:1;justify-content:center;" data-i18n="coach_card_landscape">1200×630 LinkedIn / X</button>
+          <button type="button" id="btnCardStory" style="flex:1;justify-content:center;" data-i18n="coach_card_story">9:16 Story</button>
+        </div>
+        <canvas id="coachCardCanvas" class="card-preview-canvas"></canvas>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnCoachDownload" class="btn-action primary" style="flex:1;justify-content:center;">⬇ <span data-i18n="quiz_download_card">Download PNG</span></button>
+          <button type="button" id="btnCoachShareX" class="btn-action">𝕏</button>
+          <button type="button" id="btnCoachShareLi" class="btn-action">in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Native <dialog>: Country-vs-Country Benchmark -->
+<dialog id="compareDialog" class="v3-modal" closedby="any" aria-labelledby="compareTitle">
+  <div class="modal-head">
+    <h1 id="compareTitle" data-i18n="compare_modal_title">EU Country-vs-Country Labor Benchmark</h1>
+    <button type="button" class="btn-close-x" id="btnCloseCompare" aria-label="Close">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="compare-pickers">
+      <div class="form-field">
+        <label for="compareSelectA" data-i18n="compare_country_a">Country A</label>
+        <select id="compareSelectA"></select>
+      </div>
+      <button type="button" id="btnSwapCompare" class="btn-action" aria-label="Swap countries" style="min-block-size:38px;">⇄</button>
+      <div class="form-field">
+        <label for="compareSelectB" data-i18n="compare_country_b">Country B</label>
+        <select id="compareSelectB"></select>
+      </div>
+    </div>
+    <div id="compareKpiGrid" class="compare-kpis"></div>
+    <div style="overflow-x:auto;max-height:240px;border:1px solid var(--border);border-radius:var(--radius);">
+      <table class="compare-sector-table">
+        <thead><tr><th data-i18n="compare_sector_breakdown">Sector</th><th>A</th><th>B</th><th>Δ</th></tr></thead>
+        <tbody id="compareSectorBody"></tbody>
+      </table>
+    </div>
+    <canvas id="compareCardCanvas" class="card-preview-canvas" style="max-height:240px;"></canvas>
+    <button type="button" id="btnCompareDownload" class="btn-action primary" style="align-self:flex-start;">⬇ <span data-i18n="compare_download_card">Download Comparison Card (PNG)</span></button>
+  </div>
+</dialog>
+
+<!-- Native <dialog>: Embed Widget Generator -->
+<dialog id="embedDialog" class="v3-modal" closedby="any" aria-labelledby="embedTitle">
+  <div class="modal-head">
+    <h1 id="embedTitle" data-i18n="embed_modal_title">Embed Interactive Visualizer</h1>
+    <button type="button" class="btn-close-x" id="btnCloseEmbed" aria-label="Close">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="embed-grid">
+      <div class="form-field"><label for="embedRegionSel">Region</label><select id="embedRegionSel"></select></div>
+      <div class="form-field"><label for="embedViewSel">View</label><select id="embedViewSel"><option value="treemap">Treemap</option><option value="matrix">Scatter Matrix</option></select></div>
+      <div class="form-field"><label for="embedLayerSel">Layer</label><select id="embedLayerSel"><option value="exposure">AI Exposure</option><option value="pay">Median Pay</option><option value="outlook">Growth Outlook</option></select></div>
+      <div class="form-field"><label for="embedThemeSel">Theme</label><select id="embedThemeSel"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+    </div>
+    <label for="embedCodeBox" class="visually-hidden">HTML Embed Code</label>
+    <textarea id="embedCodeBox" class="embed-code-box" readonly></textarea>
+    <button type="button" id="btnCopyEmbed" class="btn-action primary" style="align-self:flex-start;">📋 <span data-i18n="embed_copy_code">Copy Embed Code</span></button>
+    <iframe id="embedPreviewFrame" title="Live Embed Preview" src="" width="100%" height="340" style="border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+  </div>
+</dialog>
+
+<script type="module" src="js/explorer.js?v=3.1.0"></script>
+<script src="shared.js"></script>
+</body>
+</html>

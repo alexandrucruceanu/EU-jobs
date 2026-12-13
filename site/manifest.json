@@ -27,7 +27,7 @@
     {
       "name": "EU-27 Explorer",
       "short_name": "Explore",
-      "url": "/index.html",
+      "url": "/explore.html",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     },
     {
@@ -45,7 +45,7 @@
     {
       "name": "AI Career Coach",
       "short_name": "Check Job",
-      "url": "/index.html?quiz=1",
+      "url": "/explore.html?quiz=1",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]

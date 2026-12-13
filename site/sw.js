@@ -1,31 +1,34 @@
 /**
- * sw.js — EU-jobs v3.0 Lightweight PWA Service Worker
+ * sw.js — EU-jobs v3.1 Lightweight PWA Service Worker
  * Precaches core App Shell assets, serves local JSON via stale-while-revalidate,
  * and falls back cleanly for offline viewing without intercepting analytics.
  */
-const CACHE_NAME = "eu-jobs-v3.0.1";
+const CACHE_NAME = "eu-jobs-v3.1.0";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
+  "./explore.html",
   "./map.html",
   "./report-2032.html",
   "./ppp.html",
-  "./css/tokens.css?v=3.0.1",
-  "./css/shell.css?v=3.0.1",
-  "./css/explorer.css?v=3.0.1",
+  "./css/tokens.css?v=3.1.0",
+  "./css/shell.css?v=3.1.0",
+  "./css/home.css?v=3.1.0",
+  "./css/explorer.css?v=3.1.0",
   "./js/wef-data.js",
   "./js/shell.js",
+  "./js/home.js?v=3.1.0",
   "./js/colors.js",
   "./js/canvas-views.js",
   "./js/table-view.js",
   "./js/coach.js",
   "./js/modals.js",
-  "./js/explorer.js?v=3.0.1",
-  "./js/ppp.js?v=3.0.1",
-  "./shared.js",
+  "./js/explorer.js?v=3.1.0",
+  "./js/ppp.js?v=3.1.0",
+  "./shared.js?v=3.1.0",
   "./manifest.json",
   "./logo.webp",
-  "./favicon.png",
+  "./favicon.png?v=3.1",
   "./icon-192.png"
 ];
 
@@ -52,7 +55,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigations: network-first, fallback to cache
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
     event.respondWith(
       fetch(req)
@@ -68,7 +70,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Local JSON & static assets: stale-while-revalidate
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
