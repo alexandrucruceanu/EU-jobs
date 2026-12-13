@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.0.0] — 2026-12-13
+
+### Added
+- **Unified v3.0 App Shell & Global `⌘K` Command Palette (`site/js/shell.js`, `site/css/shell.css`)** — Single-row sticky header across all 4 pages (`index.html`, `map.html`, `report-2032.html`, `ppp.html`), native Popover Tools menu (`⋯`), keyboard-navigable `<dialog>` Quick Command Palette (`⌘K` / `Ctrl+K`) searching 436 occupations, 27 EU countries, and instant actions, plus persistent mobile bottom navigation bar.
+- **Accessible Sortable Data Table + 1-Click CSV & JSON Export (`site/js/table-view.js`)** — 3rd Explorer view mode (`Treemap | Matrix | Data Table`) with accessible sortable column headers (`aria-sort`, `Intl.Collator`), live screen-reader status announcements, and instant RFC 4180 CSV / JSON export of the filtered dataset.
+- **EU Relocation & Purchasing Power (PPP) Salary Simulator (`site/ppp.html`, `site/js/ppp.js`, `scripts/fetch_ppp.py`)** — New interactive page crossing all 436 × 27 Eurostat national salaries (`site/data_pay_matrix.json`) with live official Eurostat 2024 Price Level Indices (`prc_ppp_ind`, `PLI_EU27_2020`, `site/data_ppp.json`), interactive EU-27 choropleth map, dual Nominal vs. Real PPP ranked bars, URL deep-linking, and 1200×630 PNG share card export.
+- **Personal AI Career Coach v2 & Dual Card Studio (`site/js/coach.js`)** — Upgraded career calculator with WEF 2027–2032 trajectory badge, 3-step tailored reskilling roadmap, 2 high-growth EU career pivot recommendations with live national salary uplift, and dual PNG export (`1200×630` LinkedIn/X Landscape + `1080×1920` 9:16 Instagram/TikTok Story).
+- **Mobile-First PWA & Offline Service Worker (`site/sw.js`, `site/manifest.json`)** — Precached App Shell, stale-while-revalidate local JSON datasets, proper `192×192` / `512×512` maskable icons, app shortcuts, and bottom-sheet ESCO detail drawer on mobile.
+
+### Changed
+- **Modular Zero-Build Frontend Architecture** — Replaced the 4,000-line `site/index.html` monolith and retired `scripts/write_index.py` in favor of clean native ES Modules (`site/js/{explorer,shell,wef-data,colors,canvas-views,table-view,coach,modals,ppp}.js`) and shared CSS (`site/css/{tokens,shell,explorer}.css`).
+- **100% Zero-Cookie Analytics (Umami-Only)** — Removed `gtag.js` from all pages and removed the cookie consent banner from `site/shared.js`, leaving only privacy-first, cookieless Umami analytics with zero CSP console errors.
+- **100% 24-Language i18n Parity (`scripts/translate_v3_i18n.py`)** — Completed native translations of all 274 UI, country, and v3.0 keys across all 24 official EU languages.
+- **436/436 (100%) AI Exposure Scoring** — Scored the final remaining occupation (`woodworking-machine-tool-setters-and-operators`) with `gemini-3.5-flash-lite` and regenerated all 28 Eurostat payloads + `site/data_pay_matrix.json`.
+- **Asset & Repo Optimization** — Removed 20.1 MB `deploy.tar.gz` and obsolete build scripts; compressed `logo.webp` (3.1 KB), `logo.png` (23 KB), and `favicon.png` (6.4 KB).
+
+### Fixed
+- **Nginx Security Header Inheritance (`nginx.conf`)** — Preserved `CSP`, `HSTS`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy` across all `location` blocks (including `/sw.js`, `.json`, and static assets), added `manifest-src` and `worker-src`, and removed unused Google Tag Manager origins.
+- Fixed legacy `github.io` canonical/JSON-LD URLs and legend title keys in `site/map.html`, plus Greece region code (`gr` → `el`) and complete 27-country dropdown in `site/embed.html`.
+
 ## [2.9.0] — 2026-12-12
 
 ### Added

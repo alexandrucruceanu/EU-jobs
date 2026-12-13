@@ -2638,5 +2638,11 @@
     "title": "Wood treaters",
     "exposure": 3,
     "rationale": "This occupation is primarily focused on manual labor and the physical operation of industrial machinery in a manufacturing environment. While AI could potentially assist with monitoring gauges or optimizing kiln cycles, the core tasks require physical presence, material handling, and mechanical maintenance that are not easily automated by current AI systems."
+  },
+  {
+    "slug": "woodworking-machine-tool-setters-and-operators",
+    "title": "Woodworking-machine tool setters and operators",
+    "exposure": 2,
+    "rationale": "Woodworking-machine tool setters and operators perform hands-on, physical manufacturing work involving heavy machinery, physical materials, and manual adjustments. While CNC programming and digital specifications are part of the setup process, the core of the job requires physical presence, material handling, and mechanical calibration that AI cannot replace."
   }
 ]

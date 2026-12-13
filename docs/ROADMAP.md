@@ -123,6 +123,13 @@
 - **Career Pivot Simulator** — Interactive SVG transition pathway graph with live Eurostat national salary uplift calculations.
 - **Native WEF 2032 Treemap/Matrix Filter (`?wef=any|growth|volume|lost`)** — Integrated filtering and ESCO drawer WEF badges in `site/index.html`.
 - **Full 24-Language EU Localization** — Complete translations in `site/i18n/report2032/*.json` across all 24 official EU languages.
+
+### Phase 23: EU-jobs v3.0 — Modular Shell, Data Table, PPP Simulator, AI Career Coach v2 & PWA ✅
+- **Repo Hygiene, Asset Compression & Zero-Cookie Hardening** — Removed 20.1 MB `deploy.tar.gz`, compressed `logo.webp` (3.1 KB) / `favicon.png` (6.4 KB), removed `gtag.js` & cookie banner (Umami-only Zero-Cookie), fixed Nginx `add_header` security inheritance across all location blocks, completed 436/436 (100%) AI exposure scoring, and achieved 100% 24-language i18n parity.
+- **Unified v3.0 App Shell & ES Modules Architecture** — Refactored the 4,000-line `index.html` monolith into modular Vanilla ES Modules (`site/js/*.js`) and shared CSS (`site/css/*.css`), adding a single-row sticky header, Popover Tools menu, and native `<dialog>` `⌘K` Quick Command Palette across all 4 pages.
+- **Accessible Sortable Data Table + CSV/JSON Export** — Added 3rd Explorer view mode with `aria-sort` keyboard-accessible sorting and 1-click filtered CSV/JSON download.
+- **EU Relocation & Purchasing Power (PPP) Salary Simulator (`site/ppp.html`)** — Integrated live Eurostat 2024 Price Level Indices (`prc_ppp_ind`), 436 × 27 national pay matrix, interactive EU-27 PPP map, dual Nominal/PPP comparison bars, and 1200×630 PNG card export.
+- **Personal AI Career Coach v2 & Mobile-First PWA** — Added 3-step WEF reskilling roadmaps, 2 live EU career pivots, Dual Card Studio (`1200×630` + `1080×1920` 9:16 Story PNG), persistent mobile bottom navigation bar, mobile bottom-sheet drawer, and offline-capable `site/sw.js` Service Worker.
 ---
 
 ## Future Ideas
@@ -130,7 +137,9 @@
 - [ ] Historical trend comparisons (2019 vs. 2024 employment shifts)
 - [ ] ESCO skills/competences granular taxonomy graph overlay
 - [ ] Scenario simulator for 2030 generative AI labor adoption
-- [ ] Export filtered dataset to CSV / JSON in 1-click
+- [x] Export filtered dataset to CSV / JSON in 1-click
+- [x] EU Relocation & Purchasing Power (PPP) Salary Simulator
+- [x] Offline PWA Service Worker & Mobile Bottom Navigation
 - [x] Embeddable `<iframe />` widget for external blogs and news media
 - [x] Side-by-side country-vs-country labor benchmark mode
 - [x] AI Semantic Matcher for non-standard occupation titles

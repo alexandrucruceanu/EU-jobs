@@ -36,5 +36,9 @@ docs/conversations/
 # Node
 node_modules/
 
-# Temporary Media
+# Deployment Archives
+*.tar.gz
+
+# Temporary Media (keep production WebP assets)
 site/*.webp
+!site/logo.webp

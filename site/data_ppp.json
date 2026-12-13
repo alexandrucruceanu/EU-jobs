@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "dataset": "prc_ppp_ind",
+    "indicator": "PLI_EU27_2020",
+    "category": "A01",
+    "year": "2024",
+    "baseline": "EU27_2020 = 100",
+    "source": "eurostat_live_api",
+    "formula": "real_ppp_eur = nominal_eur * (100 / country_pli)"
+  },
+  "pli": {
+    "at": 119.7,
+    "be": 118.7,
+    "bg": 56.9,
+    "cy": 95.1,
+    "cz": 80.2,
+    "de": 109.1,
+    "dk": 142.8,
+    "ee": 96.5,
+    "el": 83.0,
+    "es": 90.7,
+    "fi": 127.2,
+    "fr": 107.9,
+    "hr": 73.3,
+    "hu": 68.3,
+    "ie": 141.2,
+    "it": 98.1,
+    "lt": 78.2,
+    "lu": 150.7,
+    "lv": 77.2,
+    "mt": 93.1,
+    "nl": 121.0,
+    "pl": 70.2,
+    "pt": 85.0,
+    "ro": 57.4,
+    "se": 123.0,
+    "si": 91.0,
+    "sk": 81.1,
+    "eu": 100.0
+  }
+}

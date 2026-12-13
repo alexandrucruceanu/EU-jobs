@@ -191,8 +191,11 @@ canvas#canvas { display: block; width: 100%; height: 100%; cursor: default; }
 <body>
 
 <div id="embed-header">
-  <a href="https://eu-jobs.alexandrucruceanu.com" target="_blank" class="embed-brand">
-    <img src="logo.png" alt="Logo">
+  <a href="https://eu-jobs.alexandrucruceanu.com" target="_blank" rel="noopener" class="embed-brand">
+    <picture>
+      <source srcset="logo.webp" type="image/webp">
+      <img src="logo.png" alt="EU-jobs" width="22" height="22">
+    </picture>
     <span>EU-jobs</span>
   </a>
 
@@ -208,25 +211,35 @@ canvas#canvas { display: block; width: 100%; height: 100%; cursor: default; }
       <button data-mode="outlook">Growth</button>
     </div>
 
-    <select id="regionSelect" class="custom-select">
-      <option value="eu">EU27</option>
-      <option value="de">Germany</option>
-      <option value="fr">France</option>
-      <option value="es">Spain</option>
-      <option value="it">Italy</option>
-      <option value="nl">Netherlands</option>
-      <option value="pl">Poland</option>
-      <option value="se">Sweden</option>
-      <option value="at">Austria</option>
-      <option value="be">Belgium</option>
-      <option value="ie">Ireland</option>
-      <option value="pt">Portugal</option>
-      <option value="ro">Romania</option>
-      <option value="dk">Denmark</option>
-      <option value="fi">Finland</option>
-      <option value="cz">Czechia</option>
-      <option value="gr">Greece</option>
-      <option value="hu">Hungary</option>
+    <select id="regionSelect" class="custom-select" aria-label="EU Region">
+      <option value="eu">🇪🇺 EU-27</option>
+      <option value="at">🇦🇹 Austria</option>
+      <option value="be">🇧🇪 Belgium</option>
+      <option value="bg">🇧🇬 Bulgaria</option>
+      <option value="cy">🇨🇾 Cyprus</option>
+      <option value="cz">🇨🇿 Czechia</option>
+      <option value="de">🇩🇪 Germany</option>
+      <option value="dk">🇩🇰 Denmark</option>
+      <option value="ee">🇪🇪 Estonia</option>
+      <option value="el">🇬🇷 Greece</option>
+      <option value="es">🇪🇸 Spain</option>
+      <option value="fi">🇫🇮 Finland</option>
+      <option value="fr">🇫🇷 France</option>
+      <option value="hr">🇭🇷 Croatia</option>
+      <option value="hu">🇭🇺 Hungary</option>
+      <option value="ie">🇮🇪 Ireland</option>
+      <option value="it">🇮🇹 Italy</option>
+      <option value="lt">🇱🇹 Lithuania</option>
+      <option value="lu">🇱🇺 Luxembourg</option>
+      <option value="lv">🇱🇻 Latvia</option>
+      <option value="mt">🇲🇹 Malta</option>
+      <option value="nl">🇳🇱 Netherlands</option>
+      <option value="pl">🇵🇱 Poland</option>
+      <option value="pt">🇵🇹 Portugal</option>
+      <option value="ro">🇷🇴 Romania</option>
+      <option value="se">🇸🇪 Sweden</option>
+      <option value="si">🇸🇮 Slovenia</option>
+      <option value="sk">🇸🇰 Slovakia</option>
     </select>
   </div>
 </div>

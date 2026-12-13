@@ -158,6 +158,27 @@ def main():
         json.dump(summary, f, indent=2)
     print("Wrote site/data_summary.json")
 
+    # Write compact cross-country pay matrix (436 occupations x 27 EU countries) for PPP Simulator
+    pay_matrix = {"countries": [], "jobs": {}}
+    country_codes = sorted([c for c in summary.keys() if c != "eu"])
+    pay_matrix["countries"] = country_codes
+    for c_idx, c_code in enumerate(country_codes):
+        with open(f"site/data_{c_code}.json") as f:
+            rows = json.load(f)
+        for r in rows:
+            code = str(r.get("code") or r.get("slug"))
+            if code not in pay_matrix["jobs"]:
+                pay_matrix["jobs"][code] = {
+                    "t": r.get("title", ""),
+                    "e": r.get("exposure"),
+                    "c": r.get("category", ""),
+                    "p": [None] * len(country_codes)
+                }
+            pay_matrix["jobs"][code]["p"][c_idx] = r.get("pay")
+    with open("site/data_pay_matrix.json", "w") as f:
+        json.dump(pay_matrix, f, separators=(",", ":"))
+    print(f"Wrote site/data_pay_matrix.json ({len(pay_matrix['jobs'])} occupations x {len(country_codes)} countries)")
+
     # Legacy / Default data.json (alias for EU)
     import shutil
     if os.path.exists("site/data_eu.json"):

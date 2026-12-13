@@ -1,21 +1,52 @@
 {
-  "name": "European Job Market Visualizer",
+  "id": "/",
+  "name": "EU-jobs — European Job Market Visualizer",
   "short_name": "EU-jobs",
-  "description": "Interactive visualizer for the European job market and AI exposure.",
-  "start_url": "index.html",
+  "description": "Interactive EU-27 job market visualizer, WEF 2027–2032 report, PPP relocation simulator, and Personal AI Career Coach across 436 ESCO occupations.",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0a0a0f",
   "theme_color": "#0a0a0f",
+  "categories": ["finance", "productivity", "education"],
   "icons": [
     {
-      "src": "favicon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "logo.png",
-      "sizes": "1024x1024",
-      "type": "image/png"
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "EU-27 Explorer",
+      "short_name": "Explore",
+      "url": "/index.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "WEF 2027–2032 Report",
+      "short_name": "WEF 2032",
+      "url": "/report-2032.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "PPP Salary Simulator",
+      "short_name": "PPP Salaries",
+      "url": "/ppp.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Career Coach",
+      "short_name": "Check Job",
+      "url": "/index.html?quiz=1",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
