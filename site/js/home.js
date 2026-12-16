@@ -268,7 +268,8 @@ function showInlineJobCard(job) {
   }
 
   const wefTag = getWefTag(job.code);
-  const wefBadge = wefTag ? ` · ${wefTag.icon} WEF 2032` : "";
+  const wefIcon = { growth: "🚀", volume: "📈", lost: "📉" }[wefTag] || "";
+  const wefBadge = wefTag ? ` · ${wefIcon} WEF 2032` : "";
   const q = `?region=${encodeURIComponent(activeCountry)}&lang=${encodeURIComponent(currentLang)}`;
 
   document.getElementById("obsQuickTitle").textContent = title;

@@ -39,6 +39,9 @@ node_modules/
 # Deployment Archives
 *.tar.gz
 
+# Generated Social Promo Videos
+videos/
+
 # Temporary Media (keep production WebP assets)
 site/*.webp
 !site/logo.webp
