@@ -24,6 +24,7 @@ tar -czf "${ARCHIVE_NAME}" \
     --exclude=".venv" \
     --exclude="*.tar.gz" \
     --exclude=".env" \
+    --exclude="videos" \
     --exclude=".python-version" \
     .
 
